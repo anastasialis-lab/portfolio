@@ -205,14 +205,7 @@ a:hover > .btn-badge .btn-ico svg:last-child { opacity: 1; transform: none; }
   font-weight: 700;
   letter-spacing: -0.03em;
 }
-.nav-logo > span:not(.logo-dot) { color: var(--orange); }
-.logo-dot {
-  width: 9px; height: 9px;
-  margin-right: 10px;
-  border-radius: 2.5px;
-  background: var(--orange);
-  transform: rotate(45deg);
-}
+.nav-logo > span { color: var(--orange); }
 .nav-right { display: flex; align-items: center; gap: 10px; }
 .nav-links { display: none; align-items: center; gap: 2px; }
 .nav-links a {
