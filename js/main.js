@@ -4,310 +4,186 @@
 document.documentElement.classList.remove('no-js');
 
 /* ════════════════════════════════════════════
-   LOADING SCREEN
-   The counter tracks real asset progress but is floored by a
-   timer, so it always moves and never stalls on a slow image.
-   The hero starts animating while the panel is still wiping up.
-════════════════════════════════════════════ */
-(function initLoader() {
-  const loader = document.getElementById('loader');
-  if (!loader) return;
-
-  const numEl  = document.getElementById('loader-num');
-  const fillEl = document.getElementById('loader-fill');
-  const body   = document.body;
-
-  function finish() {
-    if (body.classList.contains('is-ready')) return;
-    body.classList.remove('is-loading');
-    loader.classList.add('is-done');
-    setTimeout(() => {
-      body.classList.add('is-ready');
-      /* the hero entrance is gated on this event, not on a timer */
-      document.dispatchEvent(new CustomEvent('al:ready'));
-    }, 180);
-    setTimeout(() => {
-      loader.classList.add('is-gone');
-      loader.setAttribute('aria-hidden', 'true');
-    }, 1400);
-    /* Once the entrance keyframes have played out they are switched off:
-       a finished `animation-fill-mode: both` keeps owning opacity/transform,
-       which would block the language-swap cross-fade on the same elements. */
-    setTimeout(() => body.classList.add('hero-settled'), 2600);
-    try { sessionStorage.setItem('al-visited', '1'); } catch (e) { /* private mode */ }
-  }
-
-  /* motion-sensitive visitors get the content immediately */
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    finish();
-    return;
-  }
-
-  let repeat = false;
-  try { repeat = !!sessionStorage.getItem('al-visited'); } catch (e) { /* ignore */ }
-
-  const minMs = repeat ? 700 : 1400;   // shorter run on a second load this session
-  const maxMs = 3200;                  // hard ceiling — content never waits longer
-  const t0    = performance.now();
-
-  /* Real progress = the things the first screen actually needs: eager images,
-     the webfonts and the load event. Lazy images further down the page are
-     deliberately excluded — they only resolve once the reader scrolls to them,
-     so counting them pinned the bar at its 92% floor until the ceiling fired. */
-  const pending = Array.prototype
-    .filter.call(document.images, img => !img.complete && img.loading !== 'lazy')
-    .slice(0, 8);
-  let total = pending.length + 1;
-  let done  = 0;
-
-  pending.forEach(img => {
-    const tick = () => { done++; };
-    img.addEventListener('load',  tick, { once: true });
-    img.addEventListener('error', tick, { once: true });
-  });
-
-  if (document.fonts && document.fonts.ready) {
-    total += 1;
-    document.fonts.ready.then(() => { done++; }).catch(() => { done++; });
-  }
-
-  if (document.readyState === 'complete') {
-    done++;
-  } else {
-    window.addEventListener('load', () => { done++; }, { once: true });
-  }
-
-  let shown = 0;
-  function frame(now) {
-    const elapsed = now - t0;
-    const real    = done / total;
-
-    /* real progress, gated by the minimum runtime … */
-    let target = Math.min(real, elapsed / minMs) * 100;
-    /* … and never allowed to look frozen while assets are slow */
-    target = Math.max(target, Math.min(92, (elapsed / maxMs) * 100));
-    if (elapsed >= maxMs) target = 100;
-
-    shown += (target - shown) * 0.17;
-    if (target >= 99.5 && shown > 97.5) shown = 100;
-
-    const v = Math.min(100, Math.round(shown));
-    if (numEl)  numEl.textContent = v;
-    if (fillEl) fillEl.style.transform = 'scaleX(' + (shown / 100).toFixed(4) + ')';
-
-    if (v >= 100 && elapsed >= minMs) {
-      setTimeout(finish, 260);   // let the full bar register before it lifts
-      return;
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-
-  /* rAF is throttled in background tabs — this guarantees a handover */
-  setTimeout(finish, maxMs + 900);
-})();
-
-/* ════════════════════════════════════════════
    TRANSLATIONS
+   English lives in index.html (so crawlers and no-JS visitors get it);
+   it is captured from the DOM on load. Only Ukrainian is kept here.
 ════════════════════════════════════════════ */
-const i18n = {
+const META = {
   en: {
-    meta_title: 'Anastasia Lisovyk — AI Automation & Product Engineer (Kraków · Remote EU)',
-    meta_desc: 'AI agent & automation engineer in Kraków, Poland. I build AI agents and workflow automation with Claude API, OpenAI API, LangChain and n8n. Open to remote EU/US.',
-    loader_status: 'Kraków · Building',
-    nav_edge: 'Expertise', nav_exp: 'Experience', nav_products: 'Products',
-    nav_port: 'Work', nav_stack: 'Stack', nav_contact: 'Contact',
-    hero_title: 'AI Automation &amp; Product Engineer',
-    hero_desc: 'I design and build AI agents and automation systems — Claude API, OpenAI API, LangChain, n8n, Make — and take them to working products, not demos. 6+ years across venture-studio R&amp;D, client MVPs, and three mobile apps I researched, built and released on my own.',
-    hero_cv: 'Download CV', hero_call: "Let's Talk",
-    globe_hint_t: 'Explore projects by location', globe_hint_s: 'Click on a country to see selected work',
-    bio_caption: 'Kraków, Poland — building since 2020',
-    certs_label: 'Certifications',
-    cert_progress: 'SoftServe · in progress',
-    bio_label: 'My Story',
-    bio_title: 'Products with<br><span class="accent">business sense.</span>',
-    bio_p1: 'I started in finance and B2B sales, which gave me something most developers pick up late: a working understanding of how a business actually makes money. I moved into no-code development in 2021, then into R&amp;D and technical validation at a venture studio — judging whether a startup idea was buildable, and at what cost, before anyone spent a development budget on it.',
-    bio_p2: 'Today the centre of my work is AI agents and automation — Claude API, OpenAI API, LangChain, n8n — with no-code, JavaScript/TypeScript and SQL as the tooling around it. Alongside client work I researched, built and released three mobile apps on my own, from market research through ASO to the App Store. DevOps fundamentals are in progress.',
-    edge_label: 'Why me', edge_title: 'The Expert Edge',
-    edge_desc: 'Three things most job descriptions ask for separately: business context, AI systems that run in production, and delivery from first question to release.',
-    edge1_h: 'Business Logic First',
-    edge1_p: 'A finance degree from Jagiellonian University and two years in B2B pre-sales mean I read a brief in terms of revenue, cost and risk. At the venture studio my job was exactly that: decide whether an idea was buildable, at what cost, and whether it was worth the budget — before development started.',
-    edge2_h: 'Agents That Run Daily',
-    edge2_p: 'Intent classification, tool routing, retries, evaluation loops — the parts that decide whether an agent survives contact with real input. My Upwork outreach generator and Telegram voice-to-task assistant both run every day on n8n + Claude API, not as showcase prototypes.',
-    edge3_h: 'Full-Cycle Ownership',
-    edge3_p: 'Three mobile apps taken from market research to App Store release without a team: positioning, UX, native iOS integrations, localization into up to 35 languages, ASO, paywalls, legal pages. I own the whole path, not one ticket inside it.',
-    proc_label: 'Method', proc_title: 'How I Work',
-    proc_desc: "The same five steps whether it's a client project, an internal team, or my own app.",
-    proc1_h: 'Discovery',
-    proc1_p: 'Map the product as a connected system: the problem, the users, how it makes money, what success looks like, which assumptions are still guesses.',
-    proc2_h: 'Research &amp; Validation',
-    proc2_p: 'Competitors, UX patterns, technical feasibility, AI and automation options — not to copy, but to find where the gap is.',
-    proc3_h: 'Prioritization',
-    proc3_p: 'Cut the MVP down to what creates business value: core flow, revenue, validation. Everything else goes on the roadmap.',
-    proc4_h: 'Build',
-    proc4_p: 'Short iterations, user flows and data model agreed before code, continuous contact with stakeholders, priorities adjusted as new information arrives.',
-    proc5_h: 'Measure',
-    proc5_p: 'Business logic, flows, integrations and edge cases tested before release. After release, read real behaviour and iterate.',
-    exp_label: 'Career', exp_title: 'Experience', exp_rail: 'Timeline',
-    tlai_role: 'Independent AI Automation &amp; Product Engineer',
-    tlai_desc: 'Built an NDA-aware outreach generator on n8n + Claude API + Notion over a 28-case portfolio: it matches the 2–3 most relevant cases to a job posting and drafts the letter, cutting prep from 15–20 minutes to 10–15 seconds per application. Built a Telegram voice-to-task assistant for project managers (n8n + Groq/Whisper + Claude) that classifies intent and routes items into Jira/Notion and Google Calendar with a daily digest. Rebuilt a distributor\'s 2018 OpenCart site into a ~30KB filterable B2B catalogue with a self-service admin panel (Vanilla JS, htmx, Supabase, Netlify) — the client now runs the catalogue without a developer. Researched, built, localized and released three commercial mobile apps end to end; one took its first paying customers within weeks of launch, with no marketing team.',
-    tl0_role: 'R&amp;D / Product Engineer',
-    tl0_desc: "Assessed early-stage startup ideas inside an internal venture studio before any development began: market and competitor research, teardown of competitors' stacks and architecture, required APIs and paid services, and estimates of build cost, timeline and MVP feasibility on no-code/low-code. Built the prototypes and Proofs of Concept the studio used to validate or kill ideas before committing a full budget, working alongside Product Managers, Business Analysts, Researchers and Solution Architects. Built AI-powered internal automation on the OpenAI API and shipped production landing pages and MVPs (Bubble, Webflow, n8n) across the portfolio, including the fintech product Linity after the studio wound down.",
-    tl1_role: 'Software Developer',
-    tl1_desc: 'Built the core internal platform for a Finnish sustainable timber-home construction company, connecting three user roles in one workflow: company admins, supplier and partner organisations, and end clients. Designed the tender system — admins raise material and work requests, invite suppliers filtered by specialisation, and suppliers submit competing bids inside the platform. Also delivered house-model management, cost-estimate documentation, role administration and in-project messaging; designed the database schemas, built analytics dashboards and integrated third-party APIs, payment flows and webhooks.',
-    tl2_role: 'Freelance Product Developer',
-    tl2_desc: "Delivered no-code products end to end for international clients on Bubble.io, WeWeb, Webflow, Xano and Airtable — among them a visa-application workflow platform for the DACH market and a peer-to-peer vehicle rental marketplace with three user roles and Stripe payments. Owned the full lifecycle: requirements, build, deploy, post-launch optimisation, direct client contact throughout. Passed WeWeb's official certification in 2022 and moved most freelance work onto that stack.",
-    tl3_role: 'Senior No-Code Developer',
-    tl3_desc: 'Delivered MVPs and production applications for international startups: NXGN, a fintech marketplace with automated price negotiation, renewals and co-termination (team of 5, delivered in 8 weeks); GCPlus, an Uber-style marketplace for plumbing services matching customers to trades by location and issue type (team of 7, 3 months) that helped the client reach their next investment round; plus social and dating products. Shipped a volunteer-coordination platform for Ukraine in 3 days at the start of the full-scale invasion (Bubble.io + Twilio). Worked cross-functionally with designers and engineers on architecture and performance.',
-    tl4_role: 'Lead Generator',
-    tl4_role2: 'Regional Representative, Poland',
-    tl4_desc: 'Ran the full B2B funnel for the Polish market: qualified and validated marketing-qualified leads through direct outreach and first meetings, presented the delivery team to prospects, and carried deals through to signed contract and handoff. Collected initial client requirements and prepared documentation for business analysts — the first place I practised turning a business need into technical scope.',
-    own_label: 'Own Products',
-    own_title: 'Three apps,<br><span class="accent">shipped solo.</span>',
-    own_desc: 'Research → UX/UI → build → ASO → release, done end to end without a team. One of the three took its first paying customers within weeks of launch, with no marketing campaign behind it.',
-    own1_title: 'Psalmo — Bible-first screen-time app',
-    own1_desc: "Pauses distracting apps through native iOS Screen Time / Family Controls until the day's verse has been read, with home- and lock-screen widgets, full Bible text (KJV/WEB), an AI prayer chat and a premium funnel. I built the Screen Time, WidgetKit and DeviceActivity integrations, localized the UI into 5 languages, automated a Fastlane screenshot pipeline (5 languages × iPhone + iPad), and wrote the marketing and legal pages.",
-    own2_title: 'Bubbi — baby heartbeat &amp; pregnancy companion',
-    own2_desc: 'Listen to, record and share baby-heartbeat audio with BPM and waveform, plus a baby diary and a week-by-week pregnancy journey. I ran the competitive research that set positioning and pricing, rebranded the app from Bumpi after a name clash in the market, localized it into ~32 locales with ASO metadata for 5 markets, and shipped RevenueCat freemium monetization.',
-    own3_title: 'Sobeer — days-clean &amp; habit-recovery tracker',
-    own3_desc: 'Tracks time off alcohol, nicotine or screens with streaks, money- and time-recovered calculations, a craving and mood journal, and community groups. Built local-first with Supabase-ready auth and community sync, localized into 35 languages, with Face ID gating and RevenueCat premium tiers.',
-    port_label: 'Client Work', port_title: 'Selected Projects',
-    port_desc: 'AI and automation work first, then the no-code platforms and marketplaces behind it.',
-    p1_title: 'Upwork Cover Letter Generator — NDA-aware portfolio matching',
-    p1_desc: 'A Notion portfolio of 28+ cases carries NDA and showcase rules that decide how much can be said about each project — full client name, functionality only, or nothing at all. The generator (web app + Telegram bot) reads a job posting, scores and matches the 2–3 most relevant cases by keywords and tech stack, and prompts Claude for a short letter with inline case links and a closing call to action. Prep time per application dropped from 15–20 minutes to 10–15 seconds; which clients to apply to is still decided by hand.',
-    p2_title: 'PM AI Assistant — voice-to-task via Telegram',
-    p2_desc: "A project manager speaks or types into Telegram; Groq/Whisper transcribes, Claude classifies the intent — new task, meeting, reminder, status change — and the workflow routes it into Jira or Notion and Google Calendar, then sends a morning digest of what's due, upcoming or overdue. Commands cover tasks by project, marking done, moving deadlines and flagging blockers. It removes the manual re-entry step between a meeting and the tracker.",
-    p3_title: 'Zbs.lviv.ua — B2B catalogue rebuild for a pipe products distributor',
-    p3_desc: 'A distributor trading since 1996 was running a 2018 OpenCart storefront with a cart and user accounts, while the real business is manager-led wholesale. I rebuilt the site from scratch — strategy, design, code and database: navigation cut to four sections, a categorized catalogue with parameter filters (DN, connection type) on Supabase, a short enquiry form instead of a cart, and a full admin panel for categories, products, brands, reviews and the hero slider. ~30KB transfer, and the client now runs the whole catalogue without a developer.',
-    p4_title: 'AXB — corporate site for a digital-assets and FX trading firm',
-    p4_desc: 'A market-making firm working across digital assets and foreign exchange needed a site that reads as institutional rather than crypto-native. Built in Webflow with Spline 3D scenes, custom lead-capture forms, a CMS-driven blog, a clean SEO structure and CookieYes consent handling. Live at axb.co.',
-    p5_title: 'GCPlus — Uber-style marketplace for plumbing services',
-    p5_desc: 'Customers describe the issue, the platform matches them to available trades by location and problem type, and the job is tracked through to completion. Built on Bubble.io + Airtable with a team of 7 and delivered in 3 months — the working product was part of what let the client move on to their next investment round.',
-    p6_title: 'NXGN — fintech procurement marketplace',
-    p6_desc: 'Companies pick the software products they need and the platform negotiates price on their behalf, then manages renewals, add-ons and co-termination across vendors such as Asana and ClickUp. Built on Bubble.io with a HubSpot integration by a team of 5 and delivered inside an 8-week window.',
-    p7_title: 'Darsel — teacher platform for a non-profit',
-    p7_desc: 'An education platform for teachers, built by a non-profit on research from Harvard and Stanford. I built the frontend in WeWeb against a Python backend with Auth0 authentication and Twilio messaging, delivered over three review iterations. Live at data.darsel.tech.',
-    p8_title: 'HeartWiredClub — creative agency website',
-    p8_desc: 'A multi-page Webflow site for a creative agency, with a CMS-driven portfolio and blog so the team publishes without a developer. Custom JavaScript handles the animations and interactions while keeping the pages fast on mobile, with SEO structure and CookieYes consent in place. Live at heartwiredclub.com.',
-    all_proj: 'More from 40+ delivered projects', more_proj: 'more on request',
-    stack_label: 'Tools', stack_title: 'Stack &amp; Toolset',
-    stat1: 'Projects Delivered', stat2: 'Years in Industry',
-    stat3: 'Own Apps Shipped', stat4: 'Countries Served',
-    test_label: 'Social Proof', test_title: 'Recommendations',
-    test_desc: 'Five named recommendations on LinkedIn — from the people who managed me, hired me, and shipped alongside me. Quoted in the original English.',
-    rel_managed: 'Managed Anastasia directly',
-    rel_senior: 'Was senior to Anastasia',
-    rel_team: 'Worked on the same team',
-    rev_stat1: 'Average client rating · Upwork',
-    rev_stat2: 'Job Success Score on Upwork',
-    rev_stat3: 'Named recommendations on LinkedIn',
-    rev_cta: 'Read them on LinkedIn',
-    contact_label: "Let's talk",
-    contact_title: 'Ready to build<br><span class="accent">something great?</span>',
-    contact_desc: "Hiring for an AI agent, automation or product engineering role — or need one built? I'm based in Kraków and work remotely across the EU and US; relocation is on the table.",
-    footer_line: '&copy; 2026 Anastasia Lisovyk — AI Automation &amp; Product Engineer.',
+    title: 'Anastasia Lisovyk — Product Engineer, AI & Automation (Kraków · Remote EU)',
+    desc: 'Anastasia Lisovyk is a product engineer in Kraków, Poland. She takes products from idea to release and builds AI agents and automation with Claude API, OpenAI API, LangChain and n8n. 40+ projects, open to remote EU/US roles.',
   },
   uk: {
-    meta_title: 'Анастасія Лісовик — AI Automation & Product Engineer (Краків · Remote EU)',
-    meta_desc: 'AI agent developer і automation engineer у Кракові. Будую AI-агентів і workflow-автоматизацію на Claude API, OpenAI API, LangChain та n8n. Відкрита до remote EU/US.',
-    loader_status: 'Краків · Розробка',
-    nav_edge: 'Експертиза', nav_exp: 'Досвід', nav_products: 'Продукти',
-    nav_port: 'Проєкти', nav_stack: 'Стек', nav_contact: 'Контакт',
-    hero_title: 'AI Automation &amp; Product Engineer',
-    hero_desc: 'Проєктую і будую AI-агентів та системи автоматизації — Claude API, OpenAI API, LangChain, n8n, Make — і доводжу їх до робочих продуктів, а не демо. 6+ років: R&amp;D у venture studio, клієнтські MVP і три мобільні застосунки, які дослідила, зібрала й випустила сама.',
-    hero_cv: 'Завантажити CV', hero_call: 'Поговоримо',
-    globe_hint_t: 'Проєкти за локацією', globe_hint_s: 'Натисніть на країну, щоб побачити роботи',
-    bio_caption: 'Краків, Польща — в розробці з 2020',
-    certs_label: 'Сертифікації',
-    cert_progress: 'SoftServe · триває',
-    bio_label: 'Моя історія',
-    bio_title: 'Продукти з<br><span class="accent">бізнес-мисленням.</span>',
-    bio_p1: 'Я починала з фінансів і B2B-продажів — звідси те, до чого розробники доходять пізно: розуміння, з чого бізнес насправді заробляє. У 2021-му перейшла в no-code розробку, далі — в R&amp;D і технічну валідацію у venture studio: моїм завданням було зрозуміти, чи стартап-ідея реалізовна і за які гроші, ще до того, як на неї виділять бюджет розробки.',
-    bio_p2: 'Сьогодні центр моєї роботи — AI-агенти й автоматизація: Claude API, OpenAI API, LangChain, n8n. No-code, JavaScript/TypeScript і SQL — інструменти навколо цього. Паралельно з клієнтськими проєктами я сама дослідила, зібрала й випустила три мобільні застосунки — від аналізу ринку до ASO і публікації в App Store. Зараз проходжу DevOps Fundamentals.',
-    edge_label: 'Чому я', edge_title: 'Моя перевага',
-    edge_desc: 'Три речі, які у вакансіях зазвичай шукають окремо: бізнес-контекст, AI-системи, що працюють у продакшені, і доведення продукту від першого питання до релізу.',
-    edge1_h: 'Спершу бізнес-логіка',
-    edge1_p: 'Фінансова освіта (Ягеллонський університет) і два роки в B2B pre-sales означають, що я читаю бриф у категоріях виручки, витрат і ризику. У venture studio це й було моєю роботою: вирішити, чи ідея реалізовна, за які гроші й чи варта бюджету — до старту розробки.',
-    edge2_h: 'Агенти, що працюють щодня',
-    edge2_p: 'Класифікація наміру, роутинг у зовнішні сервіси, ретраї, цикли оцінки — саме те, від чого залежить, чи виживе агент при зустрічі з реальним вводом. Мій генератор заявок для Upwork і Telegram-асистент voice-to-task працюють щодня на n8n + Claude API, а не лежать як демо.',
-    edge3_h: 'Повний цикл під власною відповідальністю',
-    edge3_p: 'Три мобільні застосунки від аналізу ринку до релізу в App Store без команди: позиціонування, UX, нативні iOS-інтеграції, локалізація до 35 мов, ASO, paywall, юридичні сторінки. Я веду весь шлях, а не один тікет усередині нього.',
-    proc_label: 'Метод', proc_title: 'Як я працюю',
-    proc_desc: 'Ті самі п\'ять кроків — і в клієнтському проєкті, і всередині команди, і у власному застосунку.',
-    proc1_h: 'Discovery',
-    proc1_p: 'Розкладаю продукт як зв\'язану систему: яку проблему вирішуємо, хто користувач, з чого продукт заробляє, який вигляд має успіх і які припущення досі не перевірені.',
-    proc2_h: 'Research &amp; Validation',
-    proc2_p: 'Конкуренти, UX-патерни, технічна реалізовність, можливості AI та автоматизації — не щоб скопіювати, а щоб знайти, де прогалина.',
-    proc3_h: 'Пріоритизація',
-    proc3_p: 'Урізаю MVP до того, що створює бізнес-цінність: базовий флоу, монетизація, перевірка гіпотез. Решта йде в роадмап.',
-    proc4_h: 'Build',
-    proc4_p: 'Короткі ітерації, user flow і модель даних узгоджені до коду, постійний контакт зі стейкхолдерами, пріоритети змінюються, коли з\'являється нова інформація.',
-    proc5_h: 'Вимірювання',
-    proc5_p: 'Бізнес-логіка, флоу, інтеграції та edge cases тестуються до релізу. Після релізу — дивлюсь на реальну поведінку і йду наступною ітерацією.',
-    exp_label: "Кар'єра", exp_title: 'Досвід', exp_rail: 'Хронологія',
-    tlai_role: 'Independent AI Automation &amp; Product Engineer',
-    tlai_desc: 'Побудувала генератор заявок з NDA-логікою на n8n + Claude API + Notion поверх портфоліо з 28 кейсів: він підбирає 2–3 найрелевантніші кейси під вакансію і пише лист — підготовка однієї заявки скоротилась з 15–20 хвилин до 10–15 секунд. Зробила Telegram-асистента voice-to-task для проєктних менеджерів (n8n + Groq/Whisper + Claude): він розпізнає намір і маршрутизує задачі в Jira/Notion і Google Calendar, плюс щоденний дайджест. Перебудувала сайт дистриб\'ютора з OpenCart 2018 року у ~30KB B2B-каталог з фільтрами і власною адмін-панеллю (Vanilla JS, htmx, Supabase, Netlify) — клієнт веде каталог без розробника. Самостійно дослідила, зібрала, локалізувала і випустила три комерційні мобільні застосунки; один отримав перших платних користувачів за кілька тижнів після запуску без маркетингової команди.',
-    tl0_role: 'R&amp;D / Product Engineer',
-    tl0_desc: 'Оцінювала early-stage стартап-ідеї у внутрішній venture studio ще до старту розробки: дослідження ринку і конкурентів, розбір їхнього стека й архітектури, перелік потрібних API і платних сервісів, оцінка вартості, строків і реалізовності MVP на no-code/low-code. Будувала прототипи і Proof of Concept, на яких студія вирішувала — валідувати ідею чи закрити її, не витрачаючи повний бюджет розробки; працювала поруч з Product Manager, Business Analyst, Researcher і Solution Architect. Зробила внутрішню AI-автоматизацію на OpenAI API і випустила продакшн-лендінги та MVP (Bubble, Webflow, n8n) по портфелю студії, включно з фінтех-продуктом Linity після її закриття.',
-    tl1_role: 'Software Developer',
-    tl1_desc: 'Побудувала внутрішню платформу для фінської компанії, що проєктує і будує екологічні дерев\'яні будинки, — три ролі користувачів в одному процесі: адміністратори компанії, партнерські організації та постачальники, кінцеві клієнти. Спроєктувала тендерну систему: адміністратори створюють запити на матеріали й роботи, запрошують постачальників за напрямом діяльності, а ті подають конкурентні пропозиції всередині платформи. Також — управління моделями будинків, кошторисна документація, адміністрування ролей і внутрішнє листування; спроєктувала схеми БД, зробила аналітичні дашборди та інтегрувала сторонні API, платіжні флоу і вебхуки.',
-    tl2_role: 'Freelance Product Developer',
-    tl2_desc: 'Робила no-code продукти під ключ для міжнародних клієнтів на Bubble.io, WeWeb, Webflow, Xano та Airtable — серед них платформа оформлення віз для ринку DACH і P2P-маркетплейс оренди транспорту з трьома ролями користувачів і оплатою через Stripe. Вела повний цикл: вимоги, розробка, деплой, оптимізація після запуску, прямий контакт із клієнтом. У 2022 році пройшла офіційну сертифікацію WeWeb і перевела більшість фриланс-проєктів на цей стек.',
-    tl3_role: 'Senior No-Code Developer',
-    tl3_desc: 'Здавала MVP і продакшн-застосунки для міжнародних стартапів: NXGN — фінтех-маркетплейс з автоматизованими ціновими переговорами, поновленнями і ко-термінацією (команда 5, 8 тижнів); GCPlus — Uber-подібний маркетплейс сантехнічних послуг, що підбирає майстра за локацією і типом проблеми (команда 7, 3 місяці), клієнт вийшов на наступний раунд інвестицій; а також соціальні та dating-продукти. За 3 дні на початку повномасштабного вторгнення випустила платформу координації волонтерів (Bubble.io + Twilio). Працювала крос-функціонально з дизайнерами й розробниками над архітектурою і продуктивністю.',
-    tl4_role: 'Lead Generator',
-    tl4_role2: 'Регіональна представниця, Польща',
-    tl4_desc: 'Вела повну B2B-воронку на польському ринку: кваліфікувала і валідувала Marketing Qualified Leads через пряму комунікацію та перші зустрічі, презентувала команду розробки потенційним клієнтам і доводила угоди до підписання контракту й передачі в делівері. Збирала первинні вимоги клієнтів і готувала документацію для бізнес-аналітиків — саме тут я вперше вчилася перекладати бізнес-потребу в технічний скоуп.',
-    own_label: 'Власні продукти',
-    own_title: 'Три застосунки,<br><span class="accent">випущені соло.</span>',
-    own_desc: 'Research → UX/UI → розробка → ASO → реліз, повний цикл без команди. Один із трьох отримав перших платних користувачів за кілька тижнів після запуску — без маркетингової кампанії.',
-    own1_title: 'Psalmo — Bible-first застосунок проти залипання в екран',
-    own1_desc: 'Ставить на паузу відволікаючі застосунки через нативний iOS Screen Time / Family Controls, доки не прочитано вірш дня; віджети на home- і lock-екрані, повний текст Біблії (KJV/WEB), AI-чат для молитви і premium-воронка. Я зробила інтеграції Screen Time, WidgetKit і DeviceActivity, локалізувала інтерфейс на 5 мов, автоматизувала Fastlane-пайплайн скріншотів (5 мов × iPhone + iPad) і написала маркетингову та юридичні сторінки.',
-    own2_title: 'Bubbi — серцебиття малюка і супровід вагітності',
-    own2_desc: 'Слухати, записувати і ділитися аудіо серцебиття малюка з BPM і візуалізацією хвилі, плюс щоденник і тижневий шлях вагітності. Я провела аналіз конкурентів, який визначив позиціонування і ціни, зробила ребрендинг з Bumpi через конфлікт назв на ринку, локалізувала на ~32 локалі з ASO-метаданими для 5 ринків і запустила freemium-монетизацію на RevenueCat.',
-    own3_title: 'Sobeer — трекер днів без залежності та відновлення звичок',
-    own3_desc: 'Рахує час без алкоголю, нікотину чи екранів: серії, збережені гроші й час, щоденник тяги і настрою, спільноти. Побудований local-first із готовою до Supabase авторизацією і синхронізацією спільнот, локалізований на 35 мов, з Face ID та преміум-тарифами на RevenueCat.',
-    port_label: 'Клієнтські проєкти', port_title: 'Вибрані роботи',
-    port_desc: 'Спершу AI та автоматизація, далі — no-code платформи і маркетплейси.',
-    p1_title: 'Upwork Cover Letter Generator — підбір кейсів з NDA-логікою',
-    p1_desc: 'Notion-портфоліо з 28+ кейсів має правила NDA і видимості, які визначають, скільки можна сказати про кожен проєкт: повна назва клієнта, тільки функціональність або нічого. Генератор (веб-застосунок + Telegram-бот) читає опис вакансії, оцінює і підбирає 2–3 найрелевантніші кейси за ключовими словами і стеком, і промптить Claude написати короткий лист з inline-посиланнями на кейси й фінальним call to action. Підготовка однієї заявки — з 15–20 хвилин до 10–15 секунд; рішення, кому подаватись, і далі приймається вручну.',
-    p2_title: 'PM AI Assistant — voice-to-task через Telegram',
-    p2_desc: 'Проєктний менеджер говорить або пише в Telegram; Groq/Whisper транскрибує, Claude визначає намір — нова задача, зустріч, нагадування, зміна статусу — і воркфлоу маршрутизує це в Jira або Notion і Google Calendar, а зранку надсилає дайджест того, що горить, наближається або прострочено. Команди: задачі за проєктом, позначити виконаним, перенести дедлайн, підняти блокер. Прибирає ручне перенесення інформації із зустрічі в трекер.',
-    p3_title: 'Zbs.lviv.ua — перебудова B2B-каталогу для дистриб\'ютора трубопровідної продукції',
-    p3_desc: 'Дистриб\'ютор на ринку з 1996 року працював на сайті OpenCart 2018 року з кошиком і обліковими записами, хоча реальні продажі — оптові B2B через менеджерів. Я перебудувала сайт з нуля — стратегія, дизайн, код і база даних: навігація скорочена до чотирьох розділів, каталог з категоріями і фільтрами за параметрами (DN, тип з\'єднання) на Supabase, коротка форма заявки замість кошика і повна адмін-панель для категорій, товарів, брендів, відгуків і hero-слайдера. ~30KB трафіку — і клієнт веде весь каталог сам, без розробника.',
-    p4_title: 'AXB — корпоративний сайт трейдингової компанії (digital assets і FX)',
-    p4_desc: 'Маркет-мейкер на перетині цифрових активів і валютного ринку потребував сайту, який читається як інституційний, а не крипто-нативний. Зроблено у Webflow: 3D-сцени Spline, кастомні форми збору лідів, блог на CMS, чиста SEO-структура і CookieYes. Живе на axb.co.',
-    p5_title: 'GCPlus — Uber-подібний маркетплейс сантехнічних послуг',
-    p5_desc: 'Клієнт описує проблему, платформа підбирає доступного майстра за локацією і типом задачі, а роботу видно до завершення. Bubble.io + Airtable, команда 7, 3 місяці — робочий продукт став частиною того, що дозволило клієнту вийти на наступний раунд інвестицій.',
-    p6_title: 'NXGN — фінтех-маркетплейс закупівель ПЗ',
-    p6_desc: 'Компанії обирають потрібні софтверні продукти, а платформа веде цінові переговори від їхнього імені та керує поновленнями, розширеннями і ко-термінацією по вендорах на кшталт Asana і ClickUp. Bubble.io з інтеграцією HubSpot, команда 5, здано в 8-тижневий строк.',
-    p7_title: 'Darsel — платформа для вчителів від некомерційної організації',
-    p7_desc: 'Освітня платформа для вчителів, побудована некомерційною організацією на дослідженнях Гарварду і Стенфорду. Я зробила фронтенд на WeWeb поверх Python-бекенду з авторизацією Auth0 і повідомленнями через Twilio, за три ітерації рев\'ю. Живе на data.darsel.tech.',
-    p8_title: 'HeartWiredClub — сайт креативної агенції',
-    p8_desc: 'Багатосторінковий сайт агенції на Webflow: портфоліо і блог на CMS, щоб команда публікувала матеріали без розробника. Кастомний JavaScript відповідає за анімації і взаємодії, не втрачаючи швидкості на мобільних; SEO-структура і CookieYes на місці. Живе на heartwiredclub.com.',
-    all_proj: 'Ще з 40+ реалізованих проєктів', more_proj: 'більше за запитом',
-    stack_label: 'Інструменти', stack_title: 'Стек та інструментарій',
-    stat1: 'Реалізованих проєктів', stat2: 'Років у сфері',
-    stat3: 'Власних застосунків', stat4: 'Країн клієнтів',
-    test_label: 'Рекомендації', test_title: 'Рекомендації',
-    test_desc: 'П\'ять іменних рекомендацій у LinkedIn — від людей, які мною керували, наймали мене і працювали поруч. Цитати в оригіналі, англійською.',
-    rel_managed: 'Керувала Анастасією напряму',
-    rel_senior: 'Був старшим за Анастасію',
-    rel_team: 'Працювали в одній команді',
-    rev_stat1: 'Середня оцінка клієнтів · Upwork',
-    rev_stat2: 'Job Success Score на Upwork',
-    rev_stat3: 'Іменних рекомендацій у LinkedIn',
-    rev_cta: 'Прочитати в LinkedIn',
-    contact_label: "Зв'яжіться",
-    contact_title: 'Готові будувати<br><span class="accent">щось велике?</span>',
-    contact_desc: 'Шукаєте людину на роль AI agent / automation / product engineer — або потрібно щось таке побудувати? Я в Кракові, працюю remote по ЄС і США, релокація розглядається.',
-    footer_line: '&copy; 2026 Anastasia Lisovyk — AI Automation &amp; Product Engineer.',
-  }
+    title: 'Анастасія Лісовик — Product Engineer, AI & Automation (Краків · Remote EU)',
+    desc: 'Анастасія Лісовик — product engineer у Кракові. Веде продукти від ідеї до релізу, будує AI-агентів і автоматизацію на Claude API, OpenAI API, LangChain та n8n. 40+ проєктів, відкрита до remote EU/US.',
+  },
 };
+
+const uk = {
+  nav_port: 'Проєкти', nav_edge: 'Підхід', nav_exp: 'Досвід',
+  nav_stack: 'Стек', nav_bio: 'Про мене', nav_contact: 'Контакт',
+
+  hero_title: 'Product Engineer · AI &amp; Automation',
+  hero_desc: 'Веду продукт від першої розмови до релізу, яким користуються: ресерч, продуктові рішення, розробка і запуск. AI-агенти й автоматизація — інструменти, до яких звертаюсь найчастіше.',
+  hero_cv: 'Завантажити CV', hero_call: 'Поговоримо',
+
+
+  stat1: 'Реалізованих проєктів', stat2: 'Років у сфері',
+  stat3: 'Власні застосунки, випущені соло',
+  stat3_hint: 'Ресерч, дизайн, розробка, ASO і реліз — без команди',
+  stat4: 'Країн клієнтів', globe_hint_s: 'Натисніть на країну, щоб побачити проєкти',
+
+  port_label: 'Проєкти',
+  port_title: 'Продукти, <span class="accent">які я випустила</span>',
+
+  c1_kicker: 'AI-агент · n8n + Claude API',
+  c1_title: 'Генератор cover letter з підбором кейсів за NDA-логікою',
+  lbl_problem: 'Проблема', lbl_solution: 'Рішення', lbl_result: 'Результат',
+  c1_prob: 'Підбір релевантних кейсів і персональний cover letter забирали 15–20 хвилин на кожну вакансію.',
+  c1_sol: 'Генератор читає опис вакансії, обирає 2–3 найрелевантніші кейси з Notion-портфоліо на 28 проєктів — з урахуванням NDA-правил кожного — і пише короткий лист, що звучить по-людськи.',
+  c1_from: '15–20 хв', c1_to: '10–15 с',
+  c1_metric: 'підготовка однієї заявки',
+  d1_n1: 'Вакансія', d1_n1s: 'вставлений текст', d1_n2s: 'оцінка й підбір',
+  d1_n3s: 'пише лист', d1_n4: 'Лист', d1_n4s: 'веб · Telegram',
+  d1_side: 'Notion-портфоліо', d1_sides: '28+ кейсів · NDA-правила',
+
+  c2_kicker: 'Голосовий агент · n8n + Whisper + Claude',
+  c2_title: 'PM-асистент: сказала в Telegram — знайшла в Jira',
+  c2_prob: 'PM-и вручну переносять інформацію із зустрічей і чатів у таск-трекер — повільно і з помилками.',
+  c2_sol: 'Telegram-бот: Groq/Whisper транскрибує, Claude визначає намір — задача, зустріч, нагадування, зміна статусу — і маршрутизує в Jira, Notion або Google Calendar. Щоранку приходить дайджест.',
+  c2_metric_num: 'Нуль передруку',
+  c2_metric: 'між зустріччю і таск-трекером',
+  chat_tag: 'ілюстрація',
+  chat_i1: 'намір · нова задача', chat_t1: 'Оновити онбординг-флоу', chat_m1: 'Jira · дедлайн у п\'ятницю',
+  chat_q2: 'Синк із дизайном завтра о 10',
+  chat_i2: 'намір · зустріч', chat_t2: 'Синк із дизайном', chat_m2: 'Google Calendar · 10:00',
+
+  c3_kicker: 'Повна перебудова · Vanilla JS + Supabase',
+  c3_title: 'Zbs.lviv.ua — B2B-каталог для дистриб\'ютора трубопровідної продукції',
+  c3_prob: 'Магазин на OpenCart 2018 року з кошиком і акаунтами — для бізнесу, який продає оптом через менеджерів.',
+  c3_sol: 'Перебудова з нуля: навігація з чотирьох розділів, каталог із фільтрами, форма заявки замість кошика й адмін-панель, яку клієнт веде сам.',
+  c3_metric: 'вага сторінки · оновлення без розробника',
+
+  plat_title: 'Платформи та маркетплейси',
+  pl1_desc: 'Uber-подібний маркетплейс сантехнічних послуг. Допоміг клієнту вийти на наступний раунд інвестицій.',
+  pl1_f: 'Команда 7 · 3 місяці',
+  pl2_desc: 'Фінтех-маркетплейс, що веде цінові переговори за софт і керує поновленнями для клієнтів.',
+  pl2_f: 'Команда 5 · 8 тижнів',
+  pl3_desc: 'Корпоративний сайт трейдингової компанії (digital assets і FX).',
+  pl4_desc: 'Платформа для вчителів від освітньої некомерційної організації.',
+  pl5_desc: 'Сайт креативної агенції з портфоліо на CMS.',
+  more_sum: 'Ще 20 проєктів',
+
+  edge_label: 'Підхід',
+  edge_title: 'Як я будую <span class="accent">продукти</span>',
+  edge1_h: 'Спершу продуктове мислення',
+  edge1_p: 'Фінансова освіта і B2B pre-sales: читаю бриф як користувачів, виручку, витрати й ризик — і лише потім обираю інструмент.',
+  edge2_h: 'Повний цикл під моєю відповідальністю',
+  edge2_p: '18 застосунків від аналізу ринку до App Store і Google Play соло: позиціонування, UX, розробка, монетизація, реліз.',
+  edge3_h: 'AI там, де він окупається',
+  edge3_p: 'Агенти з класифікацією наміру, роутингом інструментів, ретраями й циклами оцінки — щоб витримали реальний ввід, а не демо.',
+  proc1_h: 'Discovery', proc1_p: 'Проблема, користувачі, гроші, відкриті припущення.',
+  proc2_h: 'Research', proc2_p: 'Конкуренти, реалізовність, можливості AI.',
+  proc3_h: 'Пріоритизація', proc3_p: 'MVP = базовий флоу, монетизація, валідація.',
+  proc4_h: 'Build', proc4_p: 'Короткі ітерації, постійний контакт.',
+  proc5_h: 'Вимірювання', proc5_p: 'Тест до релізу, ітерації після.',
+
+  exp_label: 'Кар\'єра', exp_title: 'Досвід', xp_now: 'зараз',
+  tlai_role: 'Independent Product Engineer · AI &amp; Automation',
+  tlai_desc: 'Продуктова розробка для бізнес-клієнтів — AI-агенти, пайплайни автоматизації, перебудова продуктів — плюс 18 мобільних застосунків, які дослідила, зібрала й випустила сама.',
+  x1_c1: '15–20 хв → 10–15 с на заявку', x1_c2: 'Voice-to-task агент для PM', x1_c3: 'Перші платні користувачі за тижні', x1_c4: '18 застосунків соло',
+  tl0_role: 'R&amp;D / Product Engineer',
+  tl0_desc: 'Оцінювала early-stage стартап-ідеї у venture studio ще до витрачання бюджету — ресерч, реалізовність, вартість — і будувала прототипи, які їх підтверджували або закривали.',
+  x2_c1: 'Технічна валідація', x2_c2: 'PoC і швидкі прототипи', x2_c3: 'Внутрішня автоматизація на OpenAI',
+  tl1_role: 'Software Developer',
+  tl1_desc: 'Основна платформа для фінського забудовника екологічних будинків: адміністратори, постачальники й клієнти в одному процесі, з тендерною системою, де постачальники подають пропозиції на матеріали та роботи.',
+  x3_c1: 'Тендерна система', x3_c2: '3 ролі користувачів', x3_c3: 'Проєктування БД', x3_c4: 'API та платежі',
+  tl3_role: 'Senior No-Code Developer',
+  tl3_desc: 'MVP для міжнародних стартапів: фінтех-маркетплейс за 8 тижнів, маркетплейс послуг, що допоміг фаундеру вийти на наступний раунд, і волонтерська платформа для України за 3 дні.',
+  x4_c1: 'NXGN · 8 тижнів', x4_c2: 'GCPlus · наступний раунд', x4_c3: 'Збірка за 3 дні',
+  tl2_role: 'Freelance Product Developer',
+  tl2_desc: 'No-code продукти під ключ для міжнародних клієнтів — платформа оформлення віз для ринку DACH, P2P-маркетплейс оренди транспорту — від вимог до підтримки після запуску.',
+  x5_c2: 'WeWeb · сертифікація 2022',
+  tl4_role: 'Lead Generator', tl4_role2: 'регіональна представниця, Польща',
+  tl4_desc: 'Вела повну B2B-воронку на польському ринку і перетворювала потреби клієнтів на документацію для бізнес-аналітиків.',
+
+  stack_label: 'Інструменти', stack_title: 'Стек',
+
+  bio_label: 'Про мене',
+  bio_title: 'Продукти з<br><span class="accent">бізнес-мисленням.</span>',
+  bio_p1: 'Я починала з фінансів і B2B-продажів, тому спершу думаю про те, з чого бізнес заробляє, а вже потім про інструменти. У 2021-му прийшов no-code, далі — R&amp;D у venture studio: вирішувати, чи ідея реалізовна, ще до того, як за неї хтось заплатить.',
+  bio_p2: 'Сьогодні я працюю як product engineer — discovery, розробка, реліз — з AI-агентами й автоматизацією в основі, а навколо них JavaScript/TypeScript, SQL і DevOps.',
+  fact1_l: 'Локація', fact1_v: 'Краків, Польща',
+  fact2_l: 'Формат', fact2_v: 'Remote EU / US · відкрита до релокації',
+  fact3_l: 'Мови', fact3_v: 'Українська · польська · англійська',
+  certs_label: 'Сертифікації',
+
+  test_label: 'Рекомендації',
+  test_title: 'Як це —<br><span class="accent">працювати зі мною.</span>',
+  rev_stat3: 'іменних рекомендацій у LinkedIn',
+  rev_stat2: 'Job Success Score на Upwork',
+  rev_stat1: 'середня оцінка клієнтів на Upwork',
+  rel_senior: 'Старша позиція, без прямого керівництва',
+  rel_managed: 'Анастасія була в прямому підпорядкуванні',
+  rel_team: 'Працювали в одній команді',
+  q_full: 'Повна рекомендація',
+  q_note: 'Цитати в оригіналі, англійською.',
+  rev_cta: 'Читати в LinkedIn',
+
+  contact_label: 'Зв\'яжіться',
+  contact_title: 'Потрібен product engineer,<br><span class="accent">який доводить до релізу?</span>',
+  contact_desc: 'Шукаєте людину на роль product engineer, AI agent або automation engineer? Я в Кракові, працюю remote по ЄС і США, відкрита до релокації.',
+  footer_line: '&copy; 2026 Anastasia Lisovyk — Product Engineer, AI &amp; Automation',
+
+  hero_note: 'Живу в Кракові. Відкрита до продуктових ролей, remote по ЄС і США.',
+  tr1: 'Ідея', tr2: 'Валідація', tr3: 'Розробка', tr4: 'Запуск',
+  ship_title: 'Випущено',
+  sh1_t: '18 мобільних застосунків', sh1_k: 'Соло, від ідеї до релізу', sh1_r: 'App Store · Google Play',
+  sh2_t: 'B2B eCommerce', sh2_k: 'Заміна ERP', sh2_r: 'зібрано за 8 тижнів',
+  sh3_t: 'Тендерна платформа', sh3_k: 'Житлове будівництво', sh3_r: '3 ролі, один процес',
+  sh4_t: 'Волонтерська платформа', sh4_k: 'Для України, 2022', sh4_r: 'запущено за 3 дні',
+  sh5_t: 'AI-агенти', sh5_k: 'Claude API · n8n', sh5_r: '15–20 хв → 10–15 с',
+  cases_title: 'Три кейси детально',
+
+  ba_before: 'Було', ba_after: 'Стало',
+  ba_b1: 'Кошик і акаунти, якими ніхто не користувався',
+  ba_b2: 'Перевантажена навігація',
+  ba_b3: 'Жодних фільтрів товарів',
+  ba_b4: 'Кожне оновлення — через розробника',
+  ba_a1: 'Форма заявки, що йде менеджеру',
+  ba_a2: 'Чотири розділи',
+  ba_a3: 'Фільтри за DN і типом з\'єднання',
+  ba_a4: 'Адмін-панель, яку клієнт веде сам',
+
+  faq_label: 'Коротко', faq_title: 'Швидкі відповіді',
+  faq1_q: 'Хто така Анастасія Лісовик?',
+  faq1_a: 'Анастасія Лісовик — product engineer із Кракова, Польща. Веде цифрові продукти від discovery до релізу та будує AI-агентів і workflow-автоматизацію на Claude API, OpenAI API, LangChain, n8n і Make.',
+  faq2_q: 'На які ролі вона підходить?',
+  faq2_a: 'Product Engineer, AI Product Engineer, AI Automation Engineer та AI Agent Developer, зокрема founding або early-engineer у продуктових стартапах. Пріоритет — remote; hybrid і релокація можливі.',
+  faq3_q: 'Що вона випустила?',
+  faq3_a: '40+ клієнтських проєктів для команд із 10+ країн у фінтеху, edtech, HR tech, health і маркетплейсах; 18 мобільних застосунків, які дослідила, зібрала й випустила сама в App Store і Google Play; AI-агентів, один з яких скоротив 15–20-хвилинну задачу до 10–15 секунд.',
+  faq4_q: 'Який у неї стек?',
+  faq4_a: 'AI: Claude API, OpenAI API, LangChain. Автоматизація: n8n, Make. Код: JavaScript/TypeScript, React Native, SQL, Supabase, Docker. No-code: Bubble, WeWeb, Webflow, Xano.',
+  faq7_q: 'Якими AI-інструментами вона користується?',
+  faq7_a: 'Claude Code, Cursor, Codex і Gemini — у розробці; Claude API та OpenAI API — всередині самих продуктів. Нещодавній лендинг для польського підрядника частково зібрано з Claude Code.',
+  faq5_q: 'Де вона живе і як працює?',
+  faq5_a: 'Краків, Польща. Працює remote з командами в ЄС і США, за B2B-контрактом або у штаті; говорить українською, польською та англійською.',
+  faq6_q: 'Як зв\'язатися?',
+  faq6_a: 'Напишіть на a.lisovyk.v@gmail.com або в LinkedIn: linkedin.com/in/anastasia-lisovyk.',
+};
+
 /* ════════════════════════════════════════════
    LANGUAGE SWITCHER
 ════════════════════════════════════════════ */
-let currentLang = localStorage.getItem('lang') || 'en';
+const i18nEls = [...document.querySelectorAll('[data-i18n]')];
+const en = {};
+i18nEls.forEach(el => { if (!(el.dataset.i18n in en)) en[el.dataset.i18n] = el.innerHTML; });
+const DICT = { en, uk };
+
+function readLang() {
+  try { return localStorage.getItem('lang') || 'en'; } catch (e) { return 'en'; }
+}
+let currentLang = readLang();
 
 function setMeta(selector, value) {
   const el = document.head.querySelector(selector);
@@ -315,267 +191,96 @@ function setMeta(selector, value) {
 }
 
 function applyLang(lang) {
-  if (!i18n[lang]) return;
+  if (!DICT[lang]) lang = 'en';
   currentLang = lang;
-  localStorage.setItem('lang', lang);
+  try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
   document.documentElement.lang = lang;
-  const d = i18n[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    if (d[key] !== undefined) el.innerHTML = d[key];
+
+  const d = DICT[lang];
+  i18nEls.forEach(el => {
+    const v = d[el.dataset.i18n];
+    if (v !== undefined) el.innerHTML = v;
   });
 
-  /* keep title / description / OG tags in sync with the active language */
-  if (d.meta_title) {
-    document.title = d.meta_title;
-    setMeta('meta[property="og:title"]', d.meta_title);
-    setMeta('meta[name="twitter:title"]', d.meta_title);
-  }
-  if (d.meta_desc) {
-    setMeta('meta[name="description"]', d.meta_desc);
-    setMeta('meta[property="og:description"]', d.meta_desc);
-    setMeta('meta[name="twitter:description"]', d.meta_desc);
-  }
+  const m = META[lang];
+  document.title = m.title;
+  setMeta('meta[name="description"]', m.desc);
+  setMeta('meta[property="og:title"]', m.title);
+  setMeta('meta[property="og:description"]', m.desc);
+  setMeta('meta[name="twitter:title"]', m.title);
+  setMeta('meta[name="twitter:description"]', m.desc);
   setMeta('meta[property="og:locale"]', lang === 'uk' ? 'uk_UA' : 'en_US');
   setMeta('meta[property="og:locale:alternate"]', lang === 'uk' ? 'en_US' : 'uk_UA');
-  markLangButtons(lang);
-  moveLangIndicator();
-  /* Re-split the hero title only if it was already split: on first paint the
-     animated split is owned by initHeroWords, and pre-splitting here would
-     make the words appear once at rest before rising. */
-  const title = document.querySelector('.hero-title');
-  if (title && title.classList.contains('is-split')) splitWords(title, false);
-}
 
-/* ── active-language pill ───────────────────────────────────── */
-function markLangButtons(lang) {
   document.querySelectorAll('.lang-btn').forEach(btn => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
-}
 
-/* One element slides between the two labels instead of two backgrounds
-   swapping — the movement is what reads as "the language changed". */
-function moveLangIndicator() {
-  const ind    = document.querySelector('.lang-ind');
-  const active = document.querySelector('.lang-btn.active');
-  if (!ind || !active) return;
-  ind.style.width = active.offsetWidth + 'px';
-  ind.style.setProperty('--x', active.offsetLeft + 'px');
-  ind.classList.add('ready');
-}
-
-/* ── word splitter — masked per-word rise ───────────────────── */
-function splitWords(el, animate) {
-  if (!el) return;
-  const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
-  if (!text) return;
-
-  const words = text.split(' ');
-  const frag  = document.createDocumentFragment();
-  words.forEach((word, i) => {
-    const outer = document.createElement('span');
-    outer.className = 'split-w';
-    outer.style.setProperty('--wi', String(i));
-    const inner = document.createElement('i');
-    inner.textContent = word;
-    outer.appendChild(inner);
-    frag.appendChild(outer);
-    if (i < words.length - 1) frag.appendChild(document.createTextNode(' '));
-  });
-
-  el.textContent = '';
-  el.appendChild(frag);
-  el.classList.add('is-split');
-
-  if (!animate) {
-    /* same task as the insert → no style resolution in between, so the
-       words land at rest without a transition of their own */
-    el.classList.add('words-in');
-    return;
-  }
-  el.classList.remove('words-in');
-  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('words-in')));
-}
-
-/* ── swap with a cross-fade instead of a hard re-render ─────── */
-function swapLang(lang) {
-  if (!i18n[lang] || lang === currentLang) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* the pill moves first — the copy follows it */
-  markLangButtons(lang);
-  moveLangIndicator();
-
-  if (reduce) { applyLang(lang); return; }
-
-  const body = document.body;
-  body.classList.add('lang-swap');
-  setTimeout(() => {
-    applyLang(lang);
-    body.classList.add('lang-in');
-    requestAnimationFrame(() => body.classList.remove('lang-swap'));
-    setTimeout(() => body.classList.remove('lang-in'), 480);
-  }, 200);
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.addEventListener('click', () => swapLang(btn.dataset.lang));
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
 });
 applyLang(currentLang);
-window.addEventListener('resize', moveLangIndicator, { passive: true });
-/* fonts land after first paint and change the label widths */
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(moveLangIndicator).catch(() => {});
-}
-
-/* ── hero title: animated word reveal, gated on the loader ──── */
-(function initHeroWords() {
-  const title = document.querySelector('.hero-title');
-  if (!title) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  let started = false;
-  const run = () => {
-    if (started) return;
-    started = true;
-    splitWords(title, true);
-  };
-  if (document.body.classList.contains('is-ready')) run();
-  else {
-    document.addEventListener('al:ready', run, { once: true });
-    setTimeout(run, 5200);   // loader failed to hand over — never leave it hidden
-  }
-})();
 
 /* ════════════════════════════════════════════
-   MOBILE HAMBURGER MENU
+   NAV — mobile menu, scrolled state, active link
 ════════════════════════════════════════════ */
 const hamburger = document.getElementById('hamburger');
 const navLinks  = document.getElementById('nav-links');
+const navbar    = document.getElementById('navbar');
 
+function closeMenu() {
+  navLinks.classList.remove('mobile-open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
 hamburger.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('mobile-open');
   hamburger.classList.toggle('open', isOpen);
   hamburger.setAttribute('aria-expanded', String(isOpen));
 });
-
-/* Close menu when a nav link is clicked */
-navLinks.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    navLinks.classList.remove('mobile-open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  });
-});
-
-/* Close menu when clicking outside */
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 document.addEventListener('click', e => {
-  if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
-    navLinks.classList.remove('mobile-open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }
+  if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) closeMenu();
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-/* ════════════════════════════════════════════
-   NAV SCROLL EFFECT
-════════════════════════════════════════════ */
-const navbar   = document.getElementById('navbar');
-const progress = document.getElementById('scroll-progress');
-let scrollRaf  = 0;
-
-function onScroll() {
-  if (scrollRaf) return;
-  scrollRaf = requestAnimationFrame(() => {
-    scrollRaf = 0;
-    const y = window.scrollY;
-    navbar.classList.toggle('scrolled', y > 60);
-
-    if (progress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.setProperty('--p', max > 0 ? Math.min(y / max, 1).toFixed(4) : '0');
-    }
-  });
-}
+function onScroll() { navbar.classList.toggle('scrolled', window.scrollY > 24); }
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', onScroll, { passive: true });
-onScroll(); // run once on load
+onScroll();
+
+(function initActiveNav() {
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(a => a.classList.remove('nav-active'));
+      const a = byId.get(entry.target.id);
+      if (a) a.classList.add('nav-active');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
+})();
 
 /* ════════════════════════════════════════════
-   SCROLL REVEAL (IntersectionObserver)
+   REVEAL — one quiet fade, once
 ════════════════════════════════════════════ */
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
+(function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('visible')); return; }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
       entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-/* Timeline items use separate slide-in animation */
-const tlObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      tlObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.tl-item').forEach(el => tlObserver.observe(el));
-
-/* ════════════════════════════════════════════
-   ANIMATED COUNTERS
-════════════════════════════════════════════ */
-function animateCounter(el, target, decimals) {
-  const duration = 1700;
-  const start    = performance.now();
-  const fmt      = v => v.toFixed(decimals);
-  function update(now) {
-    const p    = Math.min((now - start) / duration, 1);
-    /* ease-out expo — fast off the line, long settle on the last digits */
-    const ease = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-    el.textContent = fmt(ease * target);
-    if (p < 1) requestAnimationFrame(update);
-  }
-  requestAnimationFrame(update);
-}
-
-const counterObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    const el       = entry.target;
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const n        = parseFloat(el.dataset.count);
-    counterObserver.unobserve(el);
-    if (Number.isNaN(n)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.textContent = n.toFixed(decimals);
-      return;
-    }
-    animateCounter(el, n, decimals);   // the styled .stat-plus sits outside the counter
-  });
-}, { threshold: 0.5 });
-
-document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
-
-/* ════════════════════════════════════════════
-   HERO GLOW — mouse parallax
-════════════════════════════════════════════ */
-const heroGlow = document.getElementById('hero-glow');
-if (heroGlow && window.matchMedia('(pointer: fine)').matches) {
-  document.addEventListener('mousemove', e => {
-    const x = (e.clientX / window.innerWidth  - 0.5) * 28;
-    const y = (e.clientY / window.innerHeight - 0.5) * 14;
-    heroGlow.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
-  });
-}
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => obs.observe(el));
+})();
 
 /* ════════════════════════════════════════════
    GLOBE — interactive 3D globe with project markers
@@ -931,6 +636,8 @@ if (heroGlow && window.matchMedia('(pointer: fine)').matches) {
       { title: 'Visa Application Platform', meta: 'Bubble.io · DACH market' } ] },
     gr: { name: 'Greece', projects: [
       { title: 'B2B eCommerce (ERP replacement)', meta: 'Bubble.io · SQL · 8 weeks' } ] },
+    ch: { name: 'Switzerland', projects: [
+      { title: 'Web Portal (NDA)', meta: 'Bubble.io' } ] },
     nl: { name: 'Netherlands', projects: [
       { title: 'Logistics Dashboard',  meta: 'Bubble.io · REST API' } ] },
     ua: { name: 'Ukraine', projects: [
@@ -938,7 +645,8 @@ if (heroGlow && window.matchMedia('(pointer: fine)').matches) {
       { title: 'B2B Catalogue Rebuild', meta: 'Vanilla JS · htmx · Supabase' },
       { title: 'Therapy Booking Module', meta: 'Bubble.io · Google Calendar · JS' } ] },
     pl: { name: 'Poland', projects: [
-      { title: 'R&D, PoC & MVP Builds', meta: 'Bubble · Webflow · n8n · OpenAI API' } ] },
+      { title: 'R&D, PoC & MVP Builds', meta: 'Bubble · Webflow · n8n · OpenAI API' },
+      { title: 'Landing Page for a Contractor', meta: 'Built partly with Claude Code' } ] },
     fi: { name: 'Finland', projects: [
       { title: 'Construction Tender Platform', meta: 'Bubble.io · 3 user roles' } ] },
     ae: { name: 'United Arab Emirates', projects: [
@@ -1008,513 +716,4 @@ if (heroGlow && window.matchMedia('(pointer: fine)').matches) {
   card.addEventListener('mouseleave', closeCard);
   elClose.addEventListener('click', closeCard);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
-})();
-
-/* ════════════════════════════════════════════
-   SCROLL INDICATOR — inject into hero
-════════════════════════════════════════════ */
-(function createScrollIndicator() {
-  const hero = document.getElementById('hero');
-  if (!hero) return;
-  const el = document.createElement('button');
-  el.type = 'button';
-  el.className = 'scroll-indicator';
-  el.setAttribute('aria-label', 'Scroll to the next section');
-  el.innerHTML = '<span>scroll</span>' +
-    '<span class="scroll-orb" aria-hidden="true">' +
-    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' +
-    '</span>';
-  el.addEventListener('click', () => {
-    const next = document.getElementById('bio');
-    if (next) next.scrollIntoView({ behavior: 'smooth' });
-  });
-  hero.appendChild(el);
-  // Hide after first scroll
-  window.addEventListener('scroll', function hide() {
-    el.style.opacity = '0';
-    el.style.transition = 'opacity 0.4s';
-    window.removeEventListener('scroll', hide);
-  }, { passive: true, once: true });
-})();
-
-/* ════════════════════════════════════════════
-   CUSTOM CURSOR
-════════════════════════════════════════════ */
-(function initCursor() {
-  if (!window.matchMedia('(pointer: fine)').matches) return;
-
-  const dot  = document.createElement('div'); dot.className  = 'cursor-dot';
-  const ring = document.createElement('div'); ring.className = 'cursor-ring';
-  document.body.append(dot, ring);
-
-  let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-  let rx = mx, ry = my;
-  let visible = false;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    if (!visible) {
-      dot.style.opacity = ring.style.opacity = '1';
-      visible = true;
-    }
-  });
-  document.addEventListener('mouseleave', () => {
-    dot.style.opacity = ring.style.opacity = '0';
-  });
-  document.addEventListener('mouseenter', () => {
-    dot.style.opacity = ring.style.opacity = '1';
-  });
-
-  (function tick() {
-    rx += (mx - rx) * 0.11;
-    ry += (my - ry) * 0.11;
-    dot.style.transform  = `translate(calc(${mx}px - 50%), calc(${my}px - 50%))`;
-    ring.style.transform = `translate(calc(${rx}px - 50%), calc(${ry}px - 50%))`;
-    requestAnimationFrame(tick);
-  })();
-
-  // Hover state changes
-  const LINK_SEL = 'a, button, .project-chip, .lang-btn, .tl-item';
-  const BTN_SEL  = '.btn-primary, .btn-outline, .contact-link';
-
-  document.addEventListener('mouseover', e => {
-    const isBtn  = !!e.target.closest(BTN_SEL);
-    const isLink = !isBtn && !!e.target.closest(LINK_SEL);
-    dot.classList.toggle('cursor-link',  isLink || isBtn);
-    dot.classList.toggle('cursor-btn',   isBtn);
-    ring.classList.toggle('cursor-btn',  isBtn);
-    ring.classList.toggle('cursor-link', isLink);
-  });
-  document.addEventListener('mouseout', e => {
-    if (!e.relatedTarget || !e.relatedTarget.closest(LINK_SEL)) {
-      dot.classList.remove('cursor-link', 'cursor-btn');
-      ring.classList.remove('cursor-link', 'cursor-btn');
-    }
-  });
-})();
-
-/* ════════════════════════════════════════════
-   SPOTLIGHT CARDS — cursor-tracked radial glow
-════════════════════════════════════════════ */
-(function initSpotlight() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-
-  const cards = document.querySelectorAll('.spot');
-  if (!cards.length) return;
-
-  cards.forEach(card => {
-    let raf = 0;
-    card.addEventListener('mousemove', e => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
-        card.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
-      });
-    }, { passive: true });
-  });
-})();
-
-/* ════════════════════════════════════════════
-   MAGNETIC BUTTONS
-════════════════════════════════════════════ */
-/* Buttons lean toward the cursor and remember where it entered, so the
-   ink bloom starts under the pointer. Everything travels through CSS
-   custom properties — no inline transform to fight the hover/press states. */
-(function initMagnetic() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const PULL = 0.22;
-
-  document.querySelectorAll('.btn-primary, .btn-outline, .contact-link').forEach(el => {
-    let raf = 0;
-
-    el.addEventListener('mouseenter', () => {
-      el.style.setProperty('--mag-t', '0.14s');
-    });
-
-    el.addEventListener('mousemove', e => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r  = el.getBoundingClientRect();
-        const dx = e.clientX - r.left;
-        const dy = e.clientY - r.top;
-        el.style.setProperty('--tx', ((dx - r.width  / 2) * PULL).toFixed(2) + 'px');
-        el.style.setProperty('--ty', ((dy - r.height / 2) * PULL).toFixed(2) + 'px');
-        el.style.setProperty('--mx', ((dx / r.width)  * 100).toFixed(1) + '%');
-        el.style.setProperty('--my', ((dy / r.height) * 100).toFixed(1) + '%');
-      });
-    }, { passive: true });
-
-    el.addEventListener('mouseleave', () => {
-      el.style.setProperty('--mag-t', '0.6s');
-      el.style.setProperty('--tx', '0px');
-      el.style.setProperty('--ty', '0px');
-    });
-  });
-})();
-
-/* ════════════════════════════════════════════
-   REVEAL STAGGER
-   Siblings in a grid cascade instead of landing together.
-   Items that already carry an rd* class keep their own timing.
-════════════════════════════════════════════ */
-(function initRevealStagger() {
-  document.querySelectorAll('.reveal').forEach(el => {
-    if (el.classList.contains('rd1') || el.classList.contains('rd2') ||
-        el.classList.contains('rd3') || !el.parentElement) return;
-
-    const sibs = Array.prototype.filter.call(
-      el.parentElement.children, n => n.classList.contains('reveal')
-    );
-    if (sibs.length < 3) return;                       // pairs read better in sync
-    el.style.setProperty('--i', String(Math.min(sibs.indexOf(el), 4)));
-  });
-})();
-
-/* ════════════════════════════════════════════
-   SECTION TRANSITIONS — top hairline draws on arrival
-════════════════════════════════════════════ */
-(function initSectionRules() {
-  const sections = document.querySelectorAll('section[id]:not(#hero)');
-  if (!sections.length) return;
-
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('sec-in');
-      obs.unobserve(entry.target);
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
-
-  sections.forEach(s => obs.observe(s));
-})();
-
-/* TEXT SCRAMBLE removed — replaced with smooth word-reveal below */
-(function initWordReveal() {
-  const nameEl = document.querySelector('.hero-name');
-  if (!nameEl) return;
-  nameEl.style.clipPath = 'none';
-  nameEl.style.opacity  = ''; /* let CSS animation handle it */
-})();
-
-/* ════════════════════════════════════════════
-   TIMELINE LINE DRAW
-════════════════════════════════════════════ */
-(function initTimelineLine() {
-  const tl = document.querySelector('.timeline');
-  if (!tl) return;
-  const obs = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      tl.classList.add('line-active');
-      obs.disconnect();
-    }
-  }, { threshold: 0.04 });
-  obs.observe(tl);
-})();
-
-/* ════════════════════════════════════════════
-   PROJECT CHIPS — staggered entrance
-════════════════════════════════════════════ */
-(function initChips() {
-  const chips = document.querySelectorAll('.project-chip');
-  if (!chips.length) return;
-
-  const grid = chips[0].closest('.projects-mini') || chips[0];
-  const obs  = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    chips.forEach((chip, i) => {
-      setTimeout(() => chip.classList.add('chip-in'), i * 45);
-    });
-    obs.disconnect();
-  }, { threshold: 0.08 });
-  obs.observe(grid);
-})();
-
-/* ════════════════════════════════════════════
-   SECTION LABEL UNDERLINE — trigger via reveal
-   (labels with .reveal get .visible from revealObserver)
-════════════════════════════════════════════ */
-/* handled purely via CSS .section-label.visible::after */
-
-/* ════════════════════════════════════════════
-   SCROLL DRIVER
-   One rAF-throttled scroll listener feeds every scroll-linked module
-   below. Each module registers a read/write callback; nothing else
-   binds its own scroll handler, so we never stack listeners that all
-   read layout on the same frame.
-════════════════════════════════════════════ */
-const scrollDriver = (() => {
-  const jobs = [];
-  let raf = 0;
-  function run() {
-    raf = 0;
-    for (let i = 0; i < jobs.length; i++) jobs[i]();
-  }
-  function request() {
-    if (!raf) raf = requestAnimationFrame(run);
-  }
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request, { passive: true });
-  return {
-    add(fn) { jobs.push(fn); request(); },
-    kick: request
-  };
-})();
-
-/* the point on screen a step has to cross to count as "being read" */
-function readingLine() { return window.innerHeight * 0.56; }
-
-/* ════════════════════════════════════════════
-   HOW I WORK — scroll-driven process timeline
-   The rail fills as the reading line travels the list; the step under
-   it is active, everything above it stays marked done.
-════════════════════════════════════════════ */
-(function initProcess() {
-  const wrap = document.querySelector('.proc-wrap');
-  if (!wrap) return;
-  const rail  = wrap.querySelector('.proc-rail');
-  const steps = Array.prototype.slice.call(wrap.querySelectorAll('.proc-step'));
-  if (!rail || !steps.length) return;
-
-  /* entrance — each step rises once, independently of the active state */
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  steps.forEach(s => io.observe(s));
-
-  let lastActive = -1;
-  scrollDriver.add(function updateProcess() {
-    const line  = readingLine();
-    const first = steps[0].getBoundingClientRect();
-    const last  = steps[steps.length - 1].getBoundingClientRect();
-
-    const start = first.top + 12;
-    const end   = last.top + Math.min(last.height, 150);
-    const span  = Math.max(1, end - start);
-    const p     = Math.min(1, Math.max(0, (line - start) / span));
-
-    rail.style.setProperty('--p', p.toFixed(4));
-    rail.classList.toggle('is-live', p > 0.002);
-
-    let active = -1;
-    for (let i = 0; i < steps.length; i++) {
-      if (steps[i].getBoundingClientRect().top <= line) active = i;
-    }
-    if (active === lastActive) return;
-    lastActive = active;
-    steps.forEach((s, i) => {
-      s.classList.toggle('active', i === active);
-      s.classList.toggle('done',   i <  active);
-    });
-  });
-})();
-
-/* ════════════════════════════════════════════
-   EXPERIENCE — sticky rail
-   The rail is built from the periods already in the markup, so it stays
-   correct in both languages and there is no second copy to maintain.
-════════════════════════════════════════════ */
-(function initExperienceRail() {
-  const layout = document.querySelector('.exp-layout');
-  if (!layout) return;
-  const items = Array.prototype.slice.call(layout.querySelectorAll('.tl-item'));
-  const years = layout.querySelector('.exp-years');
-  const fill  = layout.querySelector('.exp-track-fill');
-  if (!items.length) return;
-
-  const marks = [];
-  if (years) {
-    items.forEach(item => {
-      const period = item.querySelector('.tl-period');
-      const li  = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type      = 'button';
-      btn.className = 'exp-year';
-      btn.textContent = period ? period.textContent.trim() : '';
-      btn.addEventListener('click', () => {
-        const top = item.getBoundingClientRect().top + window.scrollY - 130;
-        window.scrollTo({ top, behavior: 'smooth' });
-      });
-      li.appendChild(btn);
-      years.appendChild(li);
-      marks.push(btn);
-    });
-  }
-
-  let lastCurrent = -1;
-  scrollDriver.add(function updateExperience() {
-    const line  = readingLine();
-    const first = items[0].getBoundingClientRect();
-    const last  = items[items.length - 1].getBoundingClientRect();
-    const start = first.top;
-    const end   = last.top + last.height * 0.6;
-    const span  = Math.max(1, end - start);
-    const p     = Math.min(1, Math.max(0, (line - start) / span));
-
-    if (fill) fill.style.setProperty('--p', p.toFixed(4));
-
-    let current = -1;
-    for (let i = 0; i < items.length; i++) {
-      if (items[i].getBoundingClientRect().top <= line) current = i;
-    }
-    if (current === -1 && first.top < window.innerHeight) current = 0;
-    if (current === lastCurrent) return;
-    lastCurrent = current;
-
-    items.forEach((it, i) => it.classList.toggle('current', i === current));
-    marks.forEach((m, i) => {
-      m.classList.toggle('current', i === current);
-      m.classList.toggle('passed',  i <  current);
-    });
-  });
-})();
-
-/* ════════════════════════════════════════════
-   CARD TILT — pointer-driven 3D on project cards
-   Writes --rx/--ry only; the transform itself lives in CSS so the
-   reveal, the hover lift and the tilt can share one property.
-════════════════════════════════════════════ */
-(function initTilt() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const MAX = 3.2;   // degrees — past ~4 it stops reading as premium
-  document.querySelectorAll('.featured-card').forEach(card => {
-    let raf = 0;
-
-    card.addEventListener('mouseenter', () => card.classList.add('is-tilting'));
-    card.addEventListener('mousemove', e => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r  = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width  - 0.5;
-        const py = (e.clientY - r.top)  / r.height - 0.5;
-        card.style.setProperty('--ry', ( px * MAX).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', (-py * MAX).toFixed(2) + 'deg');
-      });
-    }, { passive: true });
-
-    card.addEventListener('mouseleave', () => {
-      card.classList.remove('is-tilting');
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    });
-  });
-})();
-
-/* ════════════════════════════════════════════
-   BUTTONS — shimmer layer + press ripple
-════════════════════════════════════════════ */
-(function initButtonFx() {
-  const buttons = document.querySelectorAll('.btn-primary, .btn-outline');
-  if (!buttons.length) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  buttons.forEach(btn => {
-    if (!btn.querySelector('.btn-shine')) {
-      const shine = document.createElement('span');
-      shine.className = 'btn-shine';
-      shine.setAttribute('aria-hidden', 'true');
-      btn.appendChild(shine);
-    }
-    if (reduce) return;
-
-    btn.addEventListener('pointerdown', e => {
-      const r  = btn.getBoundingClientRect();
-      const el = document.createElement('span');
-      el.className = 'btn-ripple';
-      el.setAttribute('aria-hidden', 'true');
-      el.style.left = (e.clientX - r.left) + 'px';
-      el.style.top  = (e.clientY - r.top)  + 'px';
-      btn.appendChild(el);
-      setTimeout(() => el.remove(), 660);
-    });
-  });
-})();
-
-/* ════════════════════════════════════════════
-   PARALLAX — transform-only, one shared frame
-════════════════════════════════════════════ */
-(function initParallax() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const layers = [
-    { el: document.querySelector('.hero-bg-grid'), f:  0.09, max: 60 },
-    { el: document.querySelector('.hero-right'),   f: -0.05, max: 34 },
-    { el: document.querySelector('.contact-glow'), f: -0.08, max: 70 }
-  ].filter(l => l.el);
-  if (!layers.length) return;
-
-  /* Each layer's resting centre is measured once (and on resize) in document
-     space. Reading getBoundingClientRect() every frame would feed the offset
-     we just wrote back into the next calculation and drift. */
-  function measure() {
-    layers.forEach(l => {
-      const prev = l.el.style.getPropertyValue('--par');
-      l.el.style.setProperty('--par', '0px');
-      const r = l.el.getBoundingClientRect();
-      l.mid = r.top + window.scrollY + r.height / 2;
-      if (prev) l.el.style.setProperty('--par', prev);
-    });
-  }
-  measure();
-  window.addEventListener('resize', () => { measure(); scrollDriver.kick(); }, { passive: true });
-  document.addEventListener('al:ready', measure, { once: true });
-
-  scrollDriver.add(function updateParallax() {
-    const mid = window.scrollY + window.innerHeight / 2;
-    for (const l of layers) {
-      const r = l.el.getBoundingClientRect();
-      if (r.bottom < -300 || r.top > window.innerHeight + 300) continue;
-      const raw = (mid - l.mid) * l.f;
-      const par = Math.max(-l.max, Math.min(l.max, raw));
-      l.el.style.setProperty('--par', par.toFixed(1) + 'px');
-    }
-  });
-})();
-
-/* ════════════════════════════════════════════
-   STACK — item counts and staggered item entrance
-════════════════════════════════════════════ */
-(function initStack() {
-  document.querySelectorAll('.stack-group').forEach(group => {
-    const items = group.querySelectorAll('.stack-item');
-    const count = group.querySelector('.stack-count');
-    if (count) count.textContent = String(items.length).padStart(2, '0');
-    items.forEach((item, i) => item.style.setProperty('--si', String(i)));
-  });
-})();
-
-/* ════════════════════════════════════════════
-   ACTIVE NAV LINK — highlight current section
-════════════════════════════════════════════ */
-(function initActiveNav() {
-  const sections = document.querySelectorAll('section[id]');
-  const links    = document.querySelectorAll('.nav-links a[href^="#"]');
-
-  const setActive = id => {
-    links.forEach(a => {
-      a.classList.toggle('nav-active', a.getAttribute('href') === `#${id}`);
-    });
-  };
-
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) setActive(entry.target.id);
-    });
-  }, {
-    rootMargin: '-56px 0px -45% 0px',
-    threshold: 0
-  });
-
-  sections.forEach(s => obs.observe(s));
 })();

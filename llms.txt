@@ -1,0 +1,75 @@
+# Anastasia Lisovyk
+
+> Product engineer based in Kraków, Poland. Takes digital products from discovery to release and builds AI agents and workflow automation. Open to product engineering roles, remote across the EU and US.
+
+Site: https://alisovyk.com/
+Contact: a.lisovyk.v@gmail.com · https://linkedin.com/in/anastasia-lisovyk
+
+## Summary
+
+- Role: Product Engineer, with a focus on AI and automation
+- Experience: 6+ years (since 2020), 40+ client projects for teams in 10+ countries
+- Own products: 18 mobile apps researched, designed, built and released solo on the App Store and Google Play
+- Based in: Kraków, Poland. Works remotely with EU and US teams; hybrid and relocation are possible
+- Contract: B2B or full-time employment
+- Languages: Ukrainian (native), Polish (fluent), English (fluent)
+
+## Good fit for
+
+- Product Engineer and AI Product Engineer roles
+- AI Automation Engineer and AI Agent Developer roles
+- Founding or early-engineer roles at product startups
+- Rapid MVP, proof-of-concept and technical validation work
+
+## What she does
+
+- Product discovery, technical research and validation of early-stage ideas
+- MVP and proof-of-concept development, from requirements to release
+- AI agents and multi-step automations: intent classification, tool routing, retries, evaluation
+- Integrations with CRMs, task trackers, calendars and third-party APIs
+- Mobile apps end to end: research, UX, build, localization, App Store release
+
+## Stack
+
+- AI: Claude API, OpenAI API, LangChain, prompt engineering
+- AI coding tools: Claude Code, Cursor, Codex, Gemini
+- Automation: n8n, Make, Zapier, webhooks, REST APIs
+- Code and data: JavaScript, TypeScript, React Native, Expo, SQL, PostgreSQL, Supabase, Docker, CI/CD
+- No-code and low-code: Bubble.io, WeWeb, Webflow, Xano, Airtable
+
+## Selected work
+
+- 18 mobile apps: researched, designed, built, localized and released solo on the App Store and Google Play.
+- GCPlus (Bubble.io, Airtable): Uber-style marketplace for plumbing services, built in a team of 7 in 3 months; helped the client reach their next investment round.
+- NXGN (Bubble.io, HubSpot): fintech marketplace for software price negotiation and renewals, built in a team of 5 in 8 weeks.
+- Volunteer coordination platform for Ukraine (Bubble.io, Twilio): shipped in 3 days at the start of the full-scale invasion in 2022.
+- Cover letter generator (n8n, Claude API, Notion API, Telegram Bot API): matches the 2–3 most relevant cases from a 28-case portfolio to a job posting, respecting NDA rules, and drafts the letter. Preparation time per application went from 15–20 minutes to 10–15 seconds.
+- PM assistant in Telegram (n8n, Groq/Whisper, Claude API, Jira, Google Calendar): turns voice or text messages into tasks, meetings and status updates in Jira, Notion and Google Calendar, with a daily digest.
+- zbs.lviv.ua (Vanilla JS, htmx, Supabase, Netlify): rebuilt a 2018 OpenCart storefront into a ~30KB filterable B2B catalogue with a quote form and an admin panel the client runs without a developer.
+- Web portal for a Swiss client (Bubble.io, under NDA).
+- Landing page for a Polish contractor, built partly with Claude Code.
+
+## Experience
+
+- Independent Product Engineer, AI and automation: Mar 2026 to present
+- R&D / Product Engineer, ICEO Ltd. (venture studio): Dec 2023 to Feb 2026
+- Software Developer, Asumma Homes: Feb 2023 to Nov 2023
+- Senior No-Code Developer, WeLoveNocode Inc.: Apr 2021 to Jul 2022
+- Freelance Product Developer, Upwork: Feb 2022 to Feb 2023
+- Lead Generator / Regional Representative for Poland, KeenEthics: Jun 2020 to Dec 2022
+
+## Certifications
+
+- Claude Code in Action, Claude 101, Introduction to Claude Cowork (Anthropic Academy, 2026)
+- DevOps Fundamentals for Developers, Database Fundamentals, Modern Frontend Fundamentals with AI, JavaScript / TypeScript Fundamentals (SoftServe Academy, 2026)
+- n8n Level 1 and Level 2 (2025)
+- WeWeb official certification (2022)
+
+## Education
+
+- Finance and Controlling, Jagiellonian University
+- Bachelor of Business, Andrzej Frycz Modrzewski Krakow University
+
+## References
+
+Five named recommendations on LinkedIn from former managers and teammates, a 100% Job Success Score and a 4.9 average client rating on Upwork.
