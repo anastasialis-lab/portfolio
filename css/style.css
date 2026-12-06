@@ -715,7 +715,34 @@ html[lang="uk"] .ba-head span { font-family: 'Unbounded', var(--font-display); f
   font-weight: 600;
   z-index: 1;
 }
-.pipeline li:first-child .pipe-node { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+.pipe-node { animation: pipe-step 7.5s linear infinite; }
+.pipeline li:nth-child(2) .pipe-node, .pipeline li:nth-child(2)::after { animation-delay: 1.5s; }
+.pipeline li:nth-child(3) .pipe-node, .pipeline li:nth-child(3)::after { animation-delay: 3s; }
+.pipeline li:nth-child(4) .pipe-node, .pipeline li:nth-child(4)::after { animation-delay: 4.5s; }
+.pipeline li:nth-child(5) .pipe-node { animation-delay: 6s; }
+@keyframes pipe-step {            /* each step lights up in turn, 1 → 5, then again */
+  0%, 17%   { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); box-shadow: 0 0 0 5px rgba(215,255,62,0.12); }
+  24%, 100% { background: var(--surface-2); border-color: var(--line-2); color: var(--text); box-shadow: 0 0 0 0 rgba(215,255,62,0); }
+}
+.pipeline li:not(:last-child)::after {   /* the wire fills towards the next step */
+  content: ''; position: absolute; left: 17px; top: 34px; bottom: 0; width: 1px;
+  background: var(--lime); clip-path: inset(0 0 100% 0);
+  animation: pipe-wire-v 7.5s linear infinite;
+}
+@keyframes pipe-wire-v {
+  0%, 4%    { clip-path: inset(0 0 100% 0); opacity: 1; }
+  20%       { clip-path: inset(0); opacity: 1; }
+  30%, 100% { clip-path: inset(0); opacity: 0; }
+}
+@keyframes pipe-wire-h {
+  0%, 4%    { clip-path: inset(0 100% 0 0); opacity: 1; }
+  20%       { clip-path: inset(0); opacity: 1; }
+  30%, 100% { clip-path: inset(0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipeline li:first-child .pipe-node { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+  .pipeline li::after { display: none; }
+}
 .pipeline li:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 34px; bottom: 0; width: 1px; background: var(--line-2); }
 .pipeline h4 { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.02em; padding-top: 5px; }
 .pipeline p { margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--muted); }
@@ -789,11 +816,20 @@ html[lang="uk"] .ba-head span { font-family: 'Unbounded', var(--font-display); f
 .q-note { margin-top: 22px; font-size: 13.5px; color: var(--faint); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 
 /* ── QUICK ANSWERS ──────────────────────────────────────────── */
-.faq { display: grid; grid-template-columns: 1fr; gap: 0 48px; border-top: 1px solid var(--line); }
-.faq > div { padding: 22px 0; border-bottom: 1px solid var(--line); }
-.faq dt { font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.25; }
-.faq dd { margin-top: 8px; font-size: 15.5px; line-height: 1.62; color: var(--muted); }
-html[lang="uk"] .faq dt { font-family: 'Unbounded', var(--font-display); font-weight: 600; font-size: 15.5px; }
+.faq { max-width: 880px; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 20px 0; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.25;
+  transition: color 0.2s;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--lime); }
+.faq-item .more-ico { flex: none; font-family: var(--font-body); font-weight: 400; }
+.faq-item[open] .more-ico { transform: rotate(45deg); background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
+.faq-item p { padding: 0 50px 22px 0; font-size: 15.5px; line-height: 1.62; color: var(--muted); }
+html[lang="uk"] .faq-item summary { font-family: 'Unbounded', var(--font-display); font-weight: 600; font-size: 15.5px; }
 
 /* ── CONTACT ────────────────────────────────────────────────── */
 #contact { padding: 72px 0 40px; }
@@ -893,7 +929,9 @@ html[lang="uk"] .xp-main h3 { font-size: clamp(17px, 1.9vw, 20px); }
   .edge-grid { grid-template-columns: repeat(3, 1fr); }
   .pipeline { grid-template-columns: repeat(5, 1fr); margin-top: 56px; }
   .pipeline li { padding: 50px 20px 0 0; }
-  .pipeline li:not(:last-child)::before { left: 34px; right: 0; top: 17px; bottom: auto; width: auto; height: 1px; }
+  .pipeline li:not(:last-child)::before,
+  .pipeline li:not(:last-child)::after { left: 34px; right: 0; top: 17px; bottom: auto; width: auto; height: 1px; }
+  .pipeline li:not(:last-child)::after { animation-name: pipe-wire-h; }
   .pipeline h4 { padding-top: 0; }
 
   .xp-row { grid-template-columns: 200px 1fr; gap: 32px; padding: 32px 0; }
@@ -902,7 +940,6 @@ html[lang="uk"] .xp-main h3 { font-size: clamp(17px, 1.9vw, 20px); }
   .bio-grid { grid-template-columns: 320px 1fr; gap: 64px; }
   .cert-list { grid-template-columns: repeat(3, 1fr); }
 
-  .faq { grid-template-columns: 1fr 1fr; }
   .quotes { grid-template-columns: 1fr 1fr; }
   .quote-lead { grid-column: 1 / -1; padding: 40px; }
   .quote { padding: 28px; }

@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Unbounded:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261206-product-02">
+  <link rel="stylesheet" href="css/style.css?v=20261206-product-03">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,6 +73,7 @@
         "knowsAbout": [
           "Product Engineering", "Product Discovery", "MVP Development", "AI Agents", "AI Automation",
           "Claude API", "OpenAI API", "LangChain", "n8n", "Make", "Prompt Engineering",
+          "Claude Code", "Cursor", "Codex", "Gemini",
           "JavaScript", "TypeScript", "React Native", "SQL", "Supabase", "Docker", "CI/CD",
           "Bubble.io", "WeWeb", "Webflow"
         ]
@@ -86,9 +87,11 @@
           { "@type": "Question", "name": "What roles is she a fit for?",
             "acceptedAnswer": { "@type": "Answer", "text": "Product Engineer, AI Product Engineer, AI Automation Engineer and AI Agent Developer roles, including founding or early-engineer positions at product startups. Remote first; hybrid and relocation are possible." } },
           { "@type": "Question", "name": "What has she shipped?",
-            "acceptedAnswer": { "@type": "Answer", "text": "40+ client projects for teams in 10+ countries across fintech, edtech, HR tech, health and marketplaces; 18 mobile apps researched, built and released solo; and AI agents, including one that cut a 15–20 minute task to 10–15 seconds." } },
+            "acceptedAnswer": { "@type": "Answer", "text": "40+ client projects for teams in 10+ countries across fintech, edtech, HR tech, health and marketplaces; 18 mobile apps researched, built and released solo on the App Store and Google Play; and AI agents, including one that cut a 15–20 minute task to 10–15 seconds." } },
           { "@type": "Question", "name": "What is her stack?",
             "acceptedAnswer": { "@type": "Answer", "text": "AI: Claude API, OpenAI API, LangChain. Automation: n8n, Make. Code: JavaScript/TypeScript, React Native, SQL, Supabase, Docker. No-code: Bubble, WeWeb, Webflow, Xano." } },
+          { "@type": "Question", "name": "Which AI tools does she build with?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Claude Code, Cursor, Codex and Gemini for development, and Claude API and OpenAI API inside the products themselves. A recent landing page for a Polish contractor was built partly with Claude Code." } },
           { "@type": "Question", "name": "Where is she based and how does she work?",
             "acceptedAnswer": { "@type": "Answer", "text": "Kraków, Poland. She works remotely with teams in the EU and US, on a B2B contract or in full-time employment, and speaks Ukrainian, Polish and English." } },
           { "@type": "Question", "name": "How do I get in touch?",
@@ -133,7 +136,7 @@
       <p class="hero-title" data-i18n="hero_title">Product Engineer · AI &amp; Automation</p>
       <p class="hero-desc" data-i18n="hero_desc">I take a product from the first conversation to a release people use: research, product decisions, build and launch. AI agents and automation are the tools I reach for most.</p>
       <div class="hero-ctas">
-        <a href="uploads/Anastasia_Lisovyk_-_AI_Automation_Product_Engineer.pdf" download class="btn-primary">
+        <a href="uploads/Anastasia_Lisovyk_-_Product_Engineer.pdf" download class="btn-primary">
           <span data-i18n="hero_cv">Download CV</span>
           <span class="btn-badge" aria-hidden="true">
             <span class="btn-ico" data-dir="down">
@@ -169,20 +172,24 @@
         <figcaption class="ship-head" data-i18n="ship_title">Shipped</figcaption>
         <ul class="ship-list" role="list">
           <li>
-            <div><b data-i18n="sh1_t">Cover letter generator</b><small data-i18n="sh1_k">AI agent</small></div>
-            <span class="ship-res" data-i18n="sh1_r">15–20 min → 10–15 sec</span>
+            <div><b data-i18n="sh1_t">18 mobile apps</b><small data-i18n="sh1_k">Solo, idea to release</small></div>
+            <span class="ship-res" data-i18n="sh1_r">App Store · Google Play</span>
           </li>
           <li>
-            <div><b data-i18n="sh2_t">PM assistant in Telegram</b><small data-i18n="sh2_k">Voice agent</small></div>
-            <span class="ship-res" data-i18n="sh2_r">speech → Jira, Notion, Calendar</span>
+            <div><b>GCPlus</b><small data-i18n="sh2_k">Uber-style marketplace</small></div>
+            <span class="ship-res" data-i18n="sh2_r">3 months → investment round</span>
           </li>
           <li>
-            <div><b data-i18n="sh3_t">B2B catalogue, zbs.lviv.ua</b><small data-i18n="sh3_k">Web product</small></div>
-            <span class="ship-res" data-i18n="sh3_r">~30KB, run by the client</span>
+            <div><b>NXGN</b><small data-i18n="sh3_k">Fintech marketplace</small></div>
+            <span class="ship-res" data-i18n="sh3_r">built in 8 weeks</span>
           </li>
           <li>
-            <div><b data-i18n="sh4_t">18 mobile apps</b><small data-i18n="sh4_k">Solo</small></div>
-            <span class="ship-res" data-i18n="sh4_r">research → App Store</span>
+            <div><b data-i18n="sh4_t">Volunteer platform</b><small data-i18n="sh4_k">For Ukraine, 2022</small></div>
+            <span class="ship-res" data-i18n="sh4_r">live in 3 days</span>
+          </li>
+          <li>
+            <div><b data-i18n="sh5_t">AI agents</b><small data-i18n="sh5_k">Claude API · n8n</small></div>
+            <span class="ship-res" data-i18n="sh5_r">15–20 min → 10–15 sec</span>
           </li>
         </ul>
       </figure>
@@ -255,6 +262,52 @@
       <h2 class="section-title reveal" data-i18n="port_title">Products <span class="accent">I've shipped</span></h2>
     </header>
 
+    <!-- platforms -->
+    <h3 class="sub-title reveal" data-i18n="plat_title">Platforms &amp; marketplaces</h3>
+    <div class="plat-grid">
+      <article class="plat plat-lg reveal">
+        <img src="images/gc.jpeg" alt="GCPlus marketplace screenshot" loading="lazy">
+        <div class="plat-body">
+          <h4>GCPlus</h4>
+          <p data-i18n="pl1_desc">Uber-style marketplace for plumbing services. Helped the client reach their next investment round.</p>
+          <ul class="chips" role="list"><li>Bubble.io</li><li>Airtable</li><li data-i18n="pl1_f">Team of 7 · 3 months</li></ul>
+        </div>
+      </article>
+      <article class="plat plat-lg reveal">
+        <img src="images/nxgn.jpeg" alt="NXGN marketplace dashboard screenshot" loading="lazy">
+        <div class="plat-body">
+          <h4>NXGN</h4>
+          <p data-i18n="pl2_desc">Fintech marketplace that negotiates software prices and manages renewals for its customers.</p>
+          <ul class="chips" role="list"><li>Bubble.io</li><li>HubSpot</li><li data-i18n="pl2_f">Team of 5 · 8 weeks</li></ul>
+        </div>
+      </article>
+      <article class="plat reveal">
+        <img src="images/axb.png" alt="AXB website screenshot" loading="lazy">
+        <div class="plat-body">
+          <h4>AXB</h4>
+          <p data-i18n="pl3_desc">Corporate site for a digital-assets and FX trading firm.</p>
+          <ul class="chips" role="list"><li>Webflow</li><li>Spline 3D</li><li>CMS</li></ul>
+        </div>
+      </article>
+      <article class="plat reveal">
+        <img src="images/Edtech.png" alt="Darsel teacher platform screenshot" loading="lazy">
+        <div class="plat-body">
+          <h4>Darsel</h4>
+          <p data-i18n="pl4_desc">Teacher platform for an education non-profit.</p>
+          <ul class="chips" role="list"><li>WeWeb</li><li>Python</li><li>Auth0</li></ul>
+        </div>
+      </article>
+      <article class="plat reveal">
+        <img src="images/hwc 2.png" alt="HeartWiredClub website screenshot" loading="lazy">
+        <div class="plat-body">
+          <h4>HeartWiredClub</h4>
+          <p data-i18n="pl5_desc">Creative agency site with a CMS-driven portfolio.</p>
+          <ul class="chips" role="list"><li>Webflow</li><li>CMS</li><li>Custom JS</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sub-title reveal" data-i18n="cases_title">Three builds in detail</h3>
     <!-- case 1 -->
     <article class="case reveal">
       <div class="case-text">
@@ -368,55 +421,11 @@
       </div>
     </article>
 
-    <!-- platforms -->
-    <h3 class="sub-title reveal" data-i18n="plat_title">Platforms &amp; marketplaces</h3>
-    <div class="plat-grid">
-      <article class="plat plat-lg reveal">
-        <img src="images/gc.jpeg" alt="GCPlus marketplace screenshot" loading="lazy">
-        <div class="plat-body">
-          <h4>GCPlus</h4>
-          <p data-i18n="pl1_desc">Uber-style marketplace for plumbing services. Helped the client reach their next investment round.</p>
-          <ul class="chips" role="list"><li>Bubble.io</li><li>Airtable</li><li data-i18n="pl1_f">Team of 7 · 3 months</li></ul>
-        </div>
-      </article>
-      <article class="plat plat-lg reveal">
-        <img src="images/nxgn.jpeg" alt="NXGN marketplace dashboard screenshot" loading="lazy">
-        <div class="plat-body">
-          <h4>NXGN</h4>
-          <p data-i18n="pl2_desc">Fintech marketplace that negotiates software prices and manages renewals for its customers.</p>
-          <ul class="chips" role="list"><li>Bubble.io</li><li>HubSpot</li><li data-i18n="pl2_f">Team of 5 · 8 weeks</li></ul>
-        </div>
-      </article>
-      <article class="plat reveal">
-        <img src="images/axb.png" alt="AXB website screenshot" loading="lazy">
-        <div class="plat-body">
-          <h4>AXB</h4>
-          <p data-i18n="pl3_desc">Corporate site for a digital-assets and FX trading firm.</p>
-          <ul class="chips" role="list"><li>Webflow</li><li>Spline 3D</li><li>CMS</li></ul>
-        </div>
-      </article>
-      <article class="plat reveal">
-        <img src="images/Edtech.png" alt="Darsel teacher platform screenshot" loading="lazy">
-        <div class="plat-body">
-          <h4>Darsel</h4>
-          <p data-i18n="pl4_desc">Teacher platform for an education non-profit.</p>
-          <ul class="chips" role="list"><li>WeWeb</li><li>Python</li><li>Auth0</li></ul>
-        </div>
-      </article>
-      <article class="plat reveal">
-        <img src="images/hwc 2.png" alt="HeartWiredClub website screenshot" loading="lazy">
-        <div class="plat-body">
-          <h4>HeartWiredClub</h4>
-          <p data-i18n="pl5_desc">Creative agency site with a CMS-driven portfolio.</p>
-          <ul class="chips" role="list"><li>Webflow</li><li>CMS</li><li>Custom JS</li></ul>
-        </div>
-      </article>
-    </div>
-
     <details class="more reveal">
-      <summary><span data-i18n="more_sum">19 more projects</span><span class="more-ico" aria-hidden="true">+</span></summary>
+      <summary><span data-i18n="more_sum">20 more projects</span><span class="more-ico" aria-hidden="true">+</span></summary>
       <ul class="more-list" role="list">
-        <li><b>Web Platform (NDA)</b><small>Bubble.io · Switzerland</small></li>
+        <li><b>Web Portal (NDA)</b><small>Bubble.io · Switzerland</small></li>
+        <li><b>Landing Page for a Polish Contractor</b><small>Built partly with Claude Code · Poland</small></li>
         <li><b>Recruitment Platform</b><small>WeWeb · Xano · Stripe</small></li>
         <li><b>AI Storyboarding SaaS</b><small>Bubble.io · Python · Stripe</small></li>
         <li><b>AI Educational Content Generator</b><small>Bubble.io · Python</small></li>
@@ -457,7 +466,7 @@
       <article class="tile edge-tile reveal">
         <span class="edge-num">02</span>
         <h3 data-i18n="edge2_h">Full-cycle ownership</h3>
-        <p data-i18n="edge2_p">18 apps taken from market research to the App Store solo: positioning, UX, build, monetization, release.</p>
+        <p data-i18n="edge2_p">18 apps taken from market research to the App Store and Google Play solo: positioning, UX, build, monetization, release.</p>
       </article>
       <article class="tile edge-tile reveal">
         <span class="edge-num">03</span>
@@ -552,7 +561,7 @@
     <div class="stack-grid">
       <div class="tile stack-tile stack-ai reveal">
         <h3>AI &amp; Agents</h3>
-        <ul class="chips chips-lg" role="list"><li class="hi">Claude API</li><li class="hi">OpenAI API</li><li class="hi">LangChain</li><li>Prompt Engineering</li><li>Groq / Whisper</li><li>Claude Code</li><li>Cursor</li><li>GitHub Copilot</li></ul>
+        <ul class="chips chips-lg" role="list"><li class="hi">Claude API</li><li class="hi">OpenAI API</li><li class="hi">LangChain</li><li>Prompt Engineering</li><li>Groq / Whisper</li><li>Claude Code</li><li>Cursor</li><li>Codex</li><li>Gemini</li><li>GitHub Copilot</li></ul>
       </div>
       <div class="tile stack-tile reveal">
         <h3>Automation</h3>
@@ -721,32 +730,36 @@
       <p class="section-label reveal" data-i18n="faq_label">In short</p>
       <h2 class="section-title reveal" data-i18n="faq_title">Quick answers</h2>
     </header>
-    <dl class="faq">
-      <div class="reveal">
-        <dt data-i18n="faq1_q">Who is Anastasia Lisovyk?</dt>
-        <dd data-i18n="faq1_a">Anastasia Lisovyk is a product engineer based in Kraków, Poland. She takes digital products from discovery to release and builds AI agents and workflow automation with Claude API, OpenAI API, LangChain, n8n and Make.</dd>
-      </div>
-      <div class="reveal">
-        <dt data-i18n="faq2_q">What roles is she a fit for?</dt>
-        <dd data-i18n="faq2_a">Product Engineer, AI Product Engineer, AI Automation Engineer and AI Agent Developer roles, including founding or early-engineer positions at product startups. Remote first; hybrid and relocation are possible.</dd>
-      </div>
-      <div class="reveal">
-        <dt data-i18n="faq3_q">What has she shipped?</dt>
-        <dd data-i18n="faq3_a">40+ client projects for teams in 10+ countries across fintech, edtech, HR tech, health and marketplaces; 18 mobile apps researched, built and released solo; and AI agents, including one that cut a 15–20 minute task to 10–15 seconds.</dd>
-      </div>
-      <div class="reveal">
-        <dt data-i18n="faq4_q">What is her stack?</dt>
-        <dd data-i18n="faq4_a">AI: Claude API, OpenAI API, LangChain. Automation: n8n, Make. Code: JavaScript/TypeScript, React Native, SQL, Supabase, Docker. No-code: Bubble, WeWeb, Webflow, Xano.</dd>
-      </div>
-      <div class="reveal">
-        <dt data-i18n="faq5_q">Where is she based and how does she work?</dt>
-        <dd data-i18n="faq5_a">Kraków, Poland. She works remotely with teams in the EU and US, on a B2B contract or in full-time employment, and speaks Ukrainian, Polish and English.</dd>
-      </div>
-      <div class="reveal">
-        <dt data-i18n="faq6_q">How do I get in touch?</dt>
-        <dd data-i18n="faq6_a">Email a.lisovyk.v@gmail.com or message her on LinkedIn at linkedin.com/in/anastasia-lisovyk.</dd>
-      </div>
-    </dl>
+    <div class="faq">
+      <details class="faq-item reveal" open>
+        <summary><span data-i18n="faq1_q">Who is Anastasia Lisovyk?</span><span class="more-ico" aria-hidden="true">+</span></summary>
+        <p data-i18n="faq1_a">Anastasia Lisovyk is a product engineer based in Kraków, Poland. She takes digital products from discovery to release and builds AI agents and workflow automation with Claude API, OpenAI API, LangChain, n8n and Make.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span data-i18n="faq2_q">What roles is she a fit for?</span><span class="more-ico" aria-hidden="true">+</span></summary>
+        <p data-i18n="faq2_a">Product Engineer, AI Product Engineer, AI Automation Engineer and AI Agent Developer roles, including founding or early-engineer positions at product startups. Remote first; hybrid and relocation are possible.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span data-i18n="faq3_q">What has she shipped?</span><span class="more-ico" aria-hidden="true">+</span></summary>
+        <p data-i18n="faq3_a">40+ client projects for teams in 10+ countries across fintech, edtech, HR tech, health and marketplaces; 18 mobile apps researched, built and released solo on the App Store and Google Play; and AI agents, including one that cut a 15–20 minute task to 10–15 seconds.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span data-i18n="faq4_q">What is her stack?</span><span class="more-ico" aria-hidden="true">+</span></summary>
+        <p data-i18n="faq4_a">AI: Claude API, OpenAI API, LangChain. Automation: n8n, Make. Code: JavaScript/TypeScript, React Native, SQL, Supabase, Docker. No-code: Bubble, WeWeb, Webflow, Xano.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span data-i18n="faq7_q">Which AI tools does she build with?</span><span class="more-ico" aria-hidden="true">+</span></summary>
+        <p data-i18n="faq7_a">Claude Code, Cursor, Codex and Gemini for development, and Claude API and OpenAI API inside the products themselves. A recent landing page for a Polish contractor was built partly with Claude Code.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span data-i18n="faq5_q">Where is she based and how does she work?</span><span class="more-ico" aria-hidden="true">+</span></summary>
+        <p data-i18n="faq5_a">Kraków, Poland. She works remotely with teams in the EU and US, on a B2B contract or in full-time employment, and speaks Ukrainian, Polish and English.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span data-i18n="faq6_q">How do I get in touch?</span><span class="more-ico" aria-hidden="true">+</span></summary>
+        <p data-i18n="faq6_a">Email a.lisovyk.v@gmail.com or message her on LinkedIn at linkedin.com/in/anastasia-lisovyk.</p>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -789,6 +802,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261206-product-02"></script>
+<script src="js/main.js?v=20261206-product-03"></script>
 </body>
 </html>

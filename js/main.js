@@ -72,14 +72,14 @@ const uk = {
   pl3_desc: 'Корпоративний сайт трейдингової компанії (digital assets і FX).',
   pl4_desc: 'Платформа для вчителів від освітньої некомерційної організації.',
   pl5_desc: 'Сайт креативної агенції з портфоліо на CMS.',
-  more_sum: 'Ще 19 проєктів',
+  more_sum: 'Ще 20 проєктів',
 
   edge_label: 'Підхід',
   edge_title: 'Як я будую <span class="accent">продукти</span>',
   edge1_h: 'Спершу продуктове мислення',
   edge1_p: 'Фінансова освіта і B2B pre-sales: читаю бриф як користувачів, виручку, витрати й ризик — і лише потім обираю інструмент.',
   edge2_h: 'Повний цикл під моєю відповідальністю',
-  edge2_p: '18 застосунків від аналізу ринку до App Store соло: позиціонування, UX, розробка, монетизація, реліз.',
+  edge2_p: '18 застосунків від аналізу ринку до App Store і Google Play соло: позиціонування, UX, розробка, монетизація, реліз.',
   edge3_h: 'AI там, де він окупається',
   edge3_p: 'Агенти з класифікацією наміру, роутингом інструментів, ретраями й циклами оцінки — щоб витримали реальний ввід, а не демо.',
   proc1_h: 'Discovery', proc1_p: 'Проблема, користувачі, гроші, відкриті припущення.',
@@ -138,10 +138,12 @@ const uk = {
   hero_note: 'Живу в Кракові. Відкрита до продуктових ролей, remote по ЄС і США.',
   tr1: 'Ідея', tr2: 'Валідація', tr3: 'Розробка', tr4: 'Запуск',
   ship_title: 'Випущено',
-  sh1_t: 'Генератор cover letter', sh1_k: 'AI-агент', sh1_r: '15–20 хв → 10–15 с',
-  sh2_t: 'PM-асистент у Telegram', sh2_k: 'Голосовий агент', sh2_r: 'голос → Jira, Notion, Calendar',
-  sh3_t: 'B2B-каталог, zbs.lviv.ua', sh3_k: 'Веб-продукт', sh3_r: '~30KB, веде сам клієнт',
-  sh4_t: '18 мобільних застосунків', sh4_k: 'Соло', sh4_r: 'ресерч → App Store',
+  sh1_t: '18 мобільних застосунків', sh1_k: 'Соло, від ідеї до релізу', sh1_r: 'App Store · Google Play',
+  sh2_k: 'Маркетплейс у стилі Uber', sh2_r: '3 місяці → інвестраунд',
+  sh3_k: 'Фінтех-маркетплейс', sh3_r: 'зібрано за 8 тижнів',
+  sh4_t: 'Волонтерська платформа', sh4_k: 'Для України, 2022', sh4_r: 'запущено за 3 дні',
+  sh5_t: 'AI-агенти', sh5_k: 'Claude API · n8n', sh5_r: '15–20 хв → 10–15 с',
+  cases_title: 'Три кейси детально',
 
   ba_before: 'Було', ba_after: 'Стало',
   ba_b1: 'Кошик і акаунти, якими ніхто не користувався',
@@ -159,9 +161,11 @@ const uk = {
   faq2_q: 'На які ролі вона підходить?',
   faq2_a: 'Product Engineer, AI Product Engineer, AI Automation Engineer та AI Agent Developer, зокрема founding або early-engineer у продуктових стартапах. Пріоритет — remote; hybrid і релокація можливі.',
   faq3_q: 'Що вона випустила?',
-  faq3_a: '40+ клієнтських проєктів для команд із 10+ країн у фінтеху, edtech, HR tech, health і маркетплейсах; 18 мобільних застосунків, які дослідила, зібрала й випустила сама; AI-агентів, один з яких скоротив 15–20-хвилинну задачу до 10–15 секунд.',
+  faq3_a: '40+ клієнтських проєктів для команд із 10+ країн у фінтеху, edtech, HR tech, health і маркетплейсах; 18 мобільних застосунків, які дослідила, зібрала й випустила сама в App Store і Google Play; AI-агентів, один з яких скоротив 15–20-хвилинну задачу до 10–15 секунд.',
   faq4_q: 'Який у неї стек?',
   faq4_a: 'AI: Claude API, OpenAI API, LangChain. Автоматизація: n8n, Make. Код: JavaScript/TypeScript, React Native, SQL, Supabase, Docker. No-code: Bubble, WeWeb, Webflow, Xano.',
+  faq7_q: 'Якими AI-інструментами вона користується?',
+  faq7_a: 'Claude Code, Cursor, Codex і Gemini — у розробці; Claude API та OpenAI API — всередині самих продуктів. Нещодавній лендинг для польського підрядника частково зібрано з Claude Code.',
   faq5_q: 'Де вона живе і як працює?',
   faq5_a: 'Краків, Польща. Працює remote з командами в ЄС і США, за B2B-контрактом або у штаті; говорить українською, польською та англійською.',
   faq6_q: 'Як зв\'язатися?',
@@ -633,7 +637,7 @@ onScroll();
     gr: { name: 'Greece', projects: [
       { title: 'B2B eCommerce (ERP replacement)', meta: 'Bubble.io · SQL · 8 weeks' } ] },
     ch: { name: 'Switzerland', projects: [
-      { title: 'Web Platform (NDA)',   meta: 'Bubble.io' } ] },
+      { title: 'Web Portal (NDA)', meta: 'Bubble.io' } ] },
     nl: { name: 'Netherlands', projects: [
       { title: 'Logistics Dashboard',  meta: 'Bubble.io · REST API' } ] },
     ua: { name: 'Ukraine', projects: [
@@ -641,7 +645,8 @@ onScroll();
       { title: 'B2B Catalogue Rebuild', meta: 'Vanilla JS · htmx · Supabase' },
       { title: 'Therapy Booking Module', meta: 'Bubble.io · Google Calendar · JS' } ] },
     pl: { name: 'Poland', projects: [
-      { title: 'R&D, PoC & MVP Builds', meta: 'Bubble · Webflow · n8n · OpenAI API' } ] },
+      { title: 'R&D, PoC & MVP Builds', meta: 'Bubble · Webflow · n8n · OpenAI API' },
+      { title: 'Landing Page for a Contractor', meta: 'Built partly with Claude Code' } ] },
     fi: { name: 'Finland', projects: [
       { title: 'Construction Tender Platform', meta: 'Bubble.io · 3 user roles' } ] },
     ae: { name: 'United Arab Emirates', projects: [

@@ -9,7 +9,7 @@ Contact: a.lisovyk.v@gmail.com · https://linkedin.com/in/anastasia-lisovyk
 
 - Role: Product Engineer, with a focus on AI and automation
 - Experience: 6+ years (since 2020), 40+ client projects for teams in 10+ countries
-- Own products: 18 mobile apps researched, designed, built and released solo
+- Own products: 18 mobile apps researched, designed, built and released solo on the App Store and Google Play
 - Based in: Kraków, Poland. Works remotely with EU and US teams; hybrid and relocation are possible
 - Contract: B2B or full-time employment
 - Languages: Ukrainian (native), Polish (fluent), English (fluent)
@@ -32,17 +32,22 @@ Contact: a.lisovyk.v@gmail.com · https://linkedin.com/in/anastasia-lisovyk
 ## Stack
 
 - AI: Claude API, OpenAI API, LangChain, prompt engineering
+- AI coding tools: Claude Code, Cursor, Codex, Gemini
 - Automation: n8n, Make, Zapier, webhooks, REST APIs
 - Code and data: JavaScript, TypeScript, React Native, Expo, SQL, PostgreSQL, Supabase, Docker, CI/CD
 - No-code and low-code: Bubble.io, WeWeb, Webflow, Xano, Airtable
 
 ## Selected work
 
+- 18 mobile apps: researched, designed, built, localized and released solo on the App Store and Google Play.
+- GCPlus (Bubble.io, Airtable): Uber-style marketplace for plumbing services, built in a team of 7 in 3 months; helped the client reach their next investment round.
+- NXGN (Bubble.io, HubSpot): fintech marketplace for software price negotiation and renewals, built in a team of 5 in 8 weeks.
+- Volunteer coordination platform for Ukraine (Bubble.io, Twilio): shipped in 3 days at the start of the full-scale invasion in 2022.
 - Cover letter generator (n8n, Claude API, Notion API, Telegram Bot API): matches the 2–3 most relevant cases from a 28-case portfolio to a job posting, respecting NDA rules, and drafts the letter. Preparation time per application went from 15–20 minutes to 10–15 seconds.
 - PM assistant in Telegram (n8n, Groq/Whisper, Claude API, Jira, Google Calendar): turns voice or text messages into tasks, meetings and status updates in Jira, Notion and Google Calendar, with a daily digest.
 - zbs.lviv.ua (Vanilla JS, htmx, Supabase, Netlify): rebuilt a 2018 OpenCart storefront into a ~30KB filterable B2B catalogue with a quote form and an admin panel the client runs without a developer.
-- GCPlus (Bubble.io, Airtable): Uber-style marketplace for plumbing services, built in a team of 7 in 3 months; helped the client reach their next investment round.
-- NXGN (Bubble.io, HubSpot): fintech marketplace for software price negotiation and renewals, built in a team of 5 in 8 weeks.
+- Web portal for a Swiss client (Bubble.io, under NDA).
+- Landing page for a Polish contractor, built partly with Claude Code.
 
 ## Experience
 
