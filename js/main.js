@@ -11,11 +11,11 @@ document.documentElement.classList.remove('no-js');
 const META = {
   en: {
     title: 'Anastasia Lisovyk — AI Automation & Product Engineer (Kraków · Remote EU)',
-    desc: 'AI agent & automation engineer in Kraków, Poland. I build AI agents and workflow automation with Claude API, OpenAI API, LangChain and n8n. Open to remote EU/US.',
+    desc: 'Product engineer for AI agents and automation in Kraków, Poland. I take products from idea to release with Claude API, OpenAI API, LangChain and n8n. Open to remote EU/US.',
   },
   uk: {
     title: 'Анастасія Лісовик — AI Automation & Product Engineer (Краків · Remote EU)',
-    desc: 'AI agent developer і automation engineer у Кракові. Будую AI-агентів і workflow-автоматизацію на Claude API, OpenAI API, LangChain та n8n. Відкрита до remote EU/US.',
+    desc: 'Product engineer у Кракові: AI-агенти й автоматизація. Веду продукти від ідеї до релізу на Claude API, OpenAI API, LangChain та n8n. Відкрита до remote EU/US.',
   },
 };
 
@@ -23,9 +23,9 @@ const uk = {
   nav_port: 'Проєкти', nav_edge: 'Підхід', nav_exp: 'Досвід',
   nav_stack: 'Стек', nav_bio: 'Про мене', nav_contact: 'Контакт',
 
-  hero_badge: 'Відкрита до нових ролей · Краків · remote EU/US',
+  hero_badge: 'Відкрита до ролей product engineer · Краків · remote EU/US',
   hero_title: 'AI Automation &amp; Product Engineer',
-  hero_desc: 'Будую AI-агентів та автоматизації на Claude API, OpenAI API, LangChain і n8n — і доводжу їх до робочих продуктів, а не демо.',
+  hero_desc: 'Веду продукти від ідеї до релізу — discovery, розробка, запуск — з AI-агентами та автоматизацією в основі. Робочі продукти, а не демо.',
   hero_cv: 'Завантажити CV', hero_call: 'Поговоримо',
 
   run_title: 'Агент voice-to-task', run_tag: 'приклад запуску',
@@ -34,15 +34,17 @@ const uk = {
 
   stat1: 'Реалізованих проєктів', stat2: 'Років у сфері',
   stat3: 'Власні застосунки, випущені соло',
-  stat3_hint: 'Psalmo, Bubbi, Sobeer — від ресерчу до App Store, без команди',
+  stat3_hint: 'Ресерч, дизайн, розробка, ASO і реліз — без команди',
   stat4: 'Країн клієнтів', globe_hint_s: 'Натисніть на країну, щоб побачити проєкти',
 
   port_label: 'Проєкти',
-  port_title: 'Зроблено, щоб працювати<br><span class="accent">щодня.</span>',
+  port_title: 'Продукти, зроблені<br><span class="accent">працювати щодня.</span>',
 
   c1_kicker: 'AI-агент · n8n + Claude API',
   c1_title: 'Генератор cover letter з підбором кейсів за NDA-логікою',
-  c1_desc: 'Читає опис вакансії, обирає 2–3 найрелевантніші кейси з Notion-портфоліо на 28 проєктів — з урахуванням NDA-правил кожного — і пише короткий лист, що звучить по-людськи.',
+  lbl_problem: 'Проблема', lbl_solution: 'Рішення', lbl_result: 'Результат',
+  c1_prob: 'Підбір релевантних кейсів і персональний cover letter забирали 15–20 хвилин на кожну вакансію.',
+  c1_sol: 'Генератор читає опис вакансії, обирає 2–3 найрелевантніші кейси з Notion-портфоліо на 28 проєктів — з урахуванням NDA-правил кожного — і пише короткий лист, що звучить по-людськи.',
   c1_from: '15–20 хв', c1_to: '10–15 с',
   c1_metric: 'підготовка однієї заявки',
   d1_n1: 'Вакансія', d1_n1s: 'вставлений текст', d1_n2s: 'оцінка й підбір',
@@ -51,7 +53,8 @@ const uk = {
 
   c2_kicker: 'Голосовий агент · n8n + Whisper + Claude',
   c2_title: 'PM-асистент: сказала в Telegram — знайшла в Jira',
-  c2_desc: 'На вході голос або текст. Groq/Whisper транскрибує, Claude визначає намір — задача, зустріч, нагадування, зміна статусу — і маршрутизує в Jira, Notion або Google Calendar. Щоранку приходить дайджест того, що горить.',
+  c2_prob: 'PM-и вручну переносять інформацію із зустрічей і чатів у таск-трекер — повільно і з помилками.',
+  c2_sol: 'Telegram-бот: Groq/Whisper транскрибує, Claude визначає намір — задача, зустріч, нагадування, зміна статусу — і маршрутизує в Jira, Notion або Google Calendar. Щоранку приходить дайджест.',
   c2_metric_num: 'Нуль передруку',
   c2_metric: 'між зустріччю і таск-трекером',
   chat_tag: 'ілюстрація',
@@ -61,7 +64,8 @@ const uk = {
 
   c3_kicker: 'Повна перебудова · Vanilla JS + Supabase',
   c3_title: 'Zbs.lviv.ua — B2B-каталог для дистриб\'ютора трубопровідної продукції',
-  c3_desc: 'Магазин на OpenCart 2018 року не відповідав оптовим продажам через менеджерів. Перебудувала з нуля: навігація з чотирьох розділів, каталог із фільтрами, форма заявки замість кошика й адмін-панель, яку клієнт веде сам.',
+  c3_prob: 'Магазин на OpenCart 2018 року з кошиком і акаунтами — для бізнесу, який продає оптом через менеджерів.',
+  c3_sol: 'Перебудова з нуля: навігація з чотирьох розділів, каталог із фільтрами, форма заявки замість кошика й адмін-панель, яку клієнт веде сам.',
   c3_metric: 'вага сторінки · оновлення без розробника',
   b_n1: 'Головна', b_n2: 'Продукція', b_n3: 'Матеріали', b_n4: 'Контакти',
   b_conn: 'З\'єднання', b_f1: 'Різьбове', b_f2: 'Фланцеве', b_cta: 'Надіслати заявку →',
@@ -74,16 +78,16 @@ const uk = {
   pl3_desc: 'Корпоративний сайт трейдингової компанії (digital assets і FX).',
   pl4_desc: 'Платформа для вчителів від освітньої некомерційної організації.',
   pl5_desc: 'Сайт креативної агенції з портфоліо на CMS.',
-  more_sum: 'Ще 18 проєктів',
+  more_sum: 'Ще 19 проєктів',
 
   edge_label: 'Підхід',
-  edge_title: 'Спершу бізнес.<br><span class="accent">Потім розробка.</span>',
-  edge1_h: 'Спершу бізнес-логіка',
-  edge1_p: 'Фінансова освіта і B2B pre-sales: читаю бриф як виручку, витрати й ризик — і лише потім обираю інструмент.',
-  edge2_h: 'Агенти, що працюють щодня',
-  edge2_p: 'Класифікація наміру, роутинг інструментів, ретраї, цикли оцінки — щоб агент витримав реальний ввід, а не демо.',
-  edge3_h: 'Повний цикл під моєю відповідальністю',
-  edge3_p: 'Три застосунки від аналізу ринку до App Store без команди. Веду весь шлях.',
+  edge_title: 'Спершу продукт.<br><span class="accent">Потім розробка.</span>',
+  edge1_h: 'Спершу продуктове мислення',
+  edge1_p: 'Фінансова освіта і B2B pre-sales: читаю бриф як користувачів, виручку, витрати й ризик — і лише потім обираю інструмент.',
+  edge2_h: 'Повний цикл під моєю відповідальністю',
+  edge2_p: '18 застосунків від аналізу ринку до App Store соло: позиціонування, UX, розробка, монетизація, реліз.',
+  edge3_h: 'AI там, де він окупається',
+  edge3_p: 'Агенти з класифікацією наміру, роутингом інструментів, ретраями й циклами оцінки — щоб витримали реальний ввід, а не демо.',
   proc1_h: 'Discovery', proc1_p: 'Проблема, користувачі, гроші, відкриті припущення.',
   proc2_h: 'Research', proc2_p: 'Конкуренти, реалізовність, можливості AI.',
   proc3_h: 'Пріоритизація', proc3_p: 'MVP = базовий флоу, монетизація, валідація.',
@@ -92,8 +96,8 @@ const uk = {
 
   exp_label: 'Кар\'єра', exp_title: 'Досвід', xp_now: 'зараз',
   tlai_role: 'Independent AI Automation &amp; Product Engineer',
-  tlai_desc: 'AI-агенти, пайплайни автоматизації та перебудова продуктів для бізнес-клієнтів — плюс три мобільні застосунки, які дослідила, зібрала й випустила сама.',
-  x1_c1: '15–20 хв → 10–15 с на заявку', x1_c2: 'Voice-to-task агент для PM', x1_c3: 'Перші платні користувачі за тижні',
+  tlai_desc: 'Продуктова розробка для бізнес-клієнтів — AI-агенти, пайплайни автоматизації, перебудова продуктів — плюс 18 мобільних застосунків, які дослідила, зібрала й випустила сама.',
+  x1_c1: '15–20 хв → 10–15 с на заявку', x1_c2: 'Voice-to-task агент для PM', x1_c3: 'Перші платні користувачі за тижні', x1_c4: '18 застосунків соло',
   tl0_role: 'R&amp;D / Product Engineer',
   tl0_desc: 'Оцінювала early-stage стартап-ідеї у venture studio ще до витрачання бюджету — ресерч, реалізовність, вартість — і будувала прототипи, які їх підтверджували або закривали.',
   x2_c1: 'Технічна валідація', x2_c2: 'PoC і швидкі прототипи', x2_c3: 'Внутрішня автоматизація на OpenAI',
@@ -114,11 +118,11 @@ const uk = {
   bio_label: 'Про мене',
   bio_title: 'Продукти з<br><span class="accent">бізнес-мисленням.</span>',
   bio_p1: 'Я починала з фінансів і B2B-продажів, тому спершу думаю про те, з чого бізнес заробляє, а вже потім про інструменти. У 2021-му прийшов no-code, далі — R&amp;D у venture studio: вирішувати, чи ідея реалізовна, ще до того, як за неї хтось заплатить.',
-  bio_p2: 'Сьогодні це AI-агенти й автоматизація, а навколо них — JavaScript/TypeScript і SQL.',
+  bio_p2: 'Сьогодні я працюю як product engineer — discovery, розробка, реліз — з AI-агентами й автоматизацією в основі, а навколо них JavaScript/TypeScript, SQL і DevOps.',
   fact1_l: 'Локація', fact1_v: 'Краків, Польща',
   fact2_l: 'Формат', fact2_v: 'Remote EU / US · відкрита до релокації',
   fact3_l: 'Мови', fact3_v: 'Українська · польська · англійська',
-  certs_label: 'Сертифікації', cert_progress: 'SoftServe Academy · триває',
+  certs_label: 'Сертифікації',
 
   test_label: 'Рекомендації',
   test_title: 'Як це —<br><span class="accent">працювати зі мною.</span>',
@@ -133,8 +137,8 @@ const uk = {
   rev_cta: 'Читати в LinkedIn',
 
   contact_label: 'Зв\'яжіться',
-  contact_title: 'Потрібен агент,<br><span class="accent">який справді працює?</span>',
-  contact_desc: 'Шукаєте людину на роль AI agent, automation або product engineer? Я в Кракові, працюю remote по ЄС і США, відкрита до релокації.',
+  contact_title: 'Потрібен product engineer,<br><span class="accent">який доводить до релізу?</span>',
+  contact_desc: 'Шукаєте людину на роль product engineer, AI agent або automation engineer? Я в Кракові, працюю remote по ЄС і США, відкрита до релокації.',
   footer_line: '&copy; 2026 Anastasia Lisovyk — AI Automation &amp; Product Engineer',
 };
 
@@ -657,6 +661,8 @@ onScroll();
       { title: 'Visa Application Platform', meta: 'Bubble.io · DACH market' } ] },
     gr: { name: 'Greece', projects: [
       { title: 'B2B eCommerce (ERP replacement)', meta: 'Bubble.io · SQL · 8 weeks' } ] },
+    ch: { name: 'Switzerland', projects: [
+      { title: 'Web Platform (NDA)',   meta: 'Bubble.io' } ] },
     nl: { name: 'Netherlands', projects: [
       { title: 'Logistics Dashboard',  meta: 'Bubble.io · REST API' } ] },
     ua: { name: 'Ukraine', projects: [
