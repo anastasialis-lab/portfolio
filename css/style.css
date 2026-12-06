@@ -84,13 +84,6 @@ section { position: relative; }
   color: var(--faint);
   margin-bottom: 14px;
 }
-.section-label::before {
-  content: '';
-  width: 7px; height: 7px;
-  border-radius: 2px;
-  background: var(--orange);
-  transform: rotate(45deg);
-}
 .section-title {
   font-family: var(--font-display);
   font-weight: 700;
@@ -716,9 +709,9 @@ html[lang="uk"] .ba-head span { font-family: 'Unbounded', var(--font-display); f
   z-index: 1;
 }
 .pipe-node { animation: pipe-step 7.5s linear infinite; }
-.pipeline li:nth-child(2) .pipe-node, .pipeline li:nth-child(2)::after { animation-delay: 1.5s; }
-.pipeline li:nth-child(3) .pipe-node, .pipeline li:nth-child(3)::after { animation-delay: 3s; }
-.pipeline li:nth-child(4) .pipe-node, .pipeline li:nth-child(4)::after { animation-delay: 4.5s; }
+.pipeline li:nth-child(2) .pipe-node { animation-delay: 1.5s; }
+.pipeline li:nth-child(3) .pipe-node { animation-delay: 3s; }
+.pipeline li:nth-child(4) .pipe-node { animation-delay: 4.5s; }
 .pipeline li:nth-child(5) .pipe-node { animation-delay: 6s; }
 @keyframes pipe-step {            /* each step lights up in turn, 1 → 5, then again */
   0%, 17%   { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); box-shadow: 0 0 0 5px rgba(215,255,62,0.12); }
@@ -729,6 +722,10 @@ html[lang="uk"] .ba-head span { font-family: 'Unbounded', var(--font-display); f
   background: var(--lime); clip-path: inset(0 0 100% 0);
   animation: pipe-wire-v 7.5s linear infinite;
 }
+/* after the shorthand above, so the delays survive: one wire at a time */
+.pipeline li:nth-child(2):not(:last-child)::after { animation-delay: 1.5s; }
+.pipeline li:nth-child(3):not(:last-child)::after { animation-delay: 3s; }
+.pipeline li:nth-child(4):not(:last-child)::after { animation-delay: 4.5s; }
 @keyframes pipe-wire-v {
   0%, 4%    { clip-path: inset(0 0 100% 0); opacity: 1; }
   20%       { clip-path: inset(0); opacity: 1; }
@@ -816,7 +813,7 @@ html[lang="uk"] .ba-head span { font-family: 'Unbounded', var(--font-display); f
 .q-note { margin-top: 22px; font-size: 13.5px; color: var(--faint); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 
 /* ── QUICK ANSWERS ──────────────────────────────────────────── */
-.faq { max-width: 880px; border-top: 1px solid var(--line); }
+.faq { border-top: 1px solid var(--line); }
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
