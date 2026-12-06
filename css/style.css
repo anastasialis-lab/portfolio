@@ -1116,20 +1116,19 @@ section { position: relative; z-index: 2; }
 }
 
 /* ── SECTION RHYTHM ─────────────────────────────────────────── */
-#bio, #edge, #process, #experience, #products, #portfolio, #stack, #testimonials {
+#bio, #edge, #process, #experience, #portfolio, #stack, #testimonials {
   padding: 88px 0;
 }
 #bio          { background: var(--bg-2); border-top: 1px solid var(--line); }
 #edge         { background: var(--bg); }
 #process      { background: var(--bg-2); border-block: 1px solid var(--line); }
 #experience   { background: var(--bg); }
-#products     { background: var(--bg-2); border-block: 1px solid var(--line); }
 #portfolio    { background: var(--bg); }
 #stack        { background: var(--bg-2); border-block: 1px solid var(--line); }
 #testimonials { background: var(--bg); }
 
 @media (min-width: 900px) {
-  #bio, #edge, #process, #experience, #products, #portfolio, #stack, #testimonials { padding: 124px 0; }
+  #bio, #edge, #process, #experience, #portfolio, #stack, #testimonials { padding: 124px 0; }
 }
 
 /* ── BIO ────────────────────────────────────────────────────── */
