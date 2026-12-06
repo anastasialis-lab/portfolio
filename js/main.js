@@ -10,12 +10,12 @@ document.documentElement.classList.remove('no-js');
 ════════════════════════════════════════════ */
 const META = {
   en: {
-    title: 'Anastasia Lisovyk — AI Automation & Product Engineer (Kraków · Remote EU)',
-    desc: 'Product engineer for AI agents and automation in Kraków, Poland. I take products from idea to release with Claude API, OpenAI API, LangChain and n8n. Open to remote EU/US.',
+    title: 'Anastasia Lisovyk — Product Engineer, AI & Automation (Kraków · Remote EU)',
+    desc: 'Anastasia Lisovyk is a product engineer in Kraków, Poland. She takes products from idea to release and builds AI agents and automation with Claude API, OpenAI API, LangChain and n8n. 40+ projects, open to remote EU/US roles.',
   },
   uk: {
-    title: 'Анастасія Лісовик — AI Automation & Product Engineer (Краків · Remote EU)',
-    desc: 'Product engineer у Кракові: AI-агенти й автоматизація. Веду продукти від ідеї до релізу на Claude API, OpenAI API, LangChain та n8n. Відкрита до remote EU/US.',
+    title: 'Анастасія Лісовик — Product Engineer, AI & Automation (Краків · Remote EU)',
+    desc: 'Анастасія Лісовик — product engineer у Кракові. Веде продукти від ідеї до релізу, будує AI-агентів і автоматизацію на Claude API, OpenAI API, LangChain та n8n. 40+ проєктів, відкрита до remote EU/US.',
   },
 };
 
@@ -23,14 +23,10 @@ const uk = {
   nav_port: 'Проєкти', nav_edge: 'Підхід', nav_exp: 'Досвід',
   nav_stack: 'Стек', nav_bio: 'Про мене', nav_contact: 'Контакт',
 
-  hero_badge: 'Відкрита до ролей product engineer · Краків · remote EU/US',
-  hero_title: 'AI Automation &amp; Product Engineer',
-  hero_desc: 'Веду продукти від ідеї до релізу — discovery, розробка, запуск — з AI-агентами та автоматизацією в основі. Робочі продукти, а не демо.',
+  hero_title: 'Product Engineer · AI &amp; Automation',
+  hero_desc: 'Веду продукт від першої розмови до релізу, яким користуються: ресерч, продуктові рішення, розробка і запуск. AI-агенти й автоматизація — інструменти, до яких звертаюсь найчастіше.',
   hero_cv: 'Завантажити CV', hero_call: 'Поговоримо',
 
-  run_title: 'Агент voice-to-task', run_tag: 'приклад запуску',
-  n_voice: 'голос або текст', n_transcribe: 'транскрипція', n_intent: 'визначає намір',
-  n_task: 'задача', n_meeting: 'зустріч', n_status: 'статус',
 
   stat1: 'Реалізованих проєктів', stat2: 'Років у сфері',
   stat3: 'Власні застосунки, випущені соло',
@@ -38,7 +34,7 @@ const uk = {
   stat4: 'Країн клієнтів', globe_hint_s: 'Натисніть на країну, щоб побачити проєкти',
 
   port_label: 'Проєкти',
-  port_title: 'Продукти, зроблені<br><span class="accent">працювати щодня.</span>',
+  port_title: 'Продукти, <span class="accent">які я випустила</span>',
 
   c1_kicker: 'AI-агент · n8n + Claude API',
   c1_title: 'Генератор cover letter з підбором кейсів за NDA-логікою',
@@ -67,8 +63,6 @@ const uk = {
   c3_prob: 'Магазин на OpenCart 2018 року з кошиком і акаунтами — для бізнесу, який продає оптом через менеджерів.',
   c3_sol: 'Перебудова з нуля: навігація з чотирьох розділів, каталог із фільтрами, форма заявки замість кошика й адмін-панель, яку клієнт веде сам.',
   c3_metric: 'вага сторінки · оновлення без розробника',
-  b_n1: 'Головна', b_n2: 'Продукція', b_n3: 'Матеріали', b_n4: 'Контакти',
-  b_conn: 'З\'єднання', b_f1: 'Різьбове', b_f2: 'Фланцеве', b_cta: 'Надіслати заявку →',
 
   plat_title: 'Платформи та маркетплейси',
   pl1_desc: 'Uber-подібний маркетплейс сантехнічних послуг. Допоміг клієнту вийти на наступний раунд інвестицій.',
@@ -81,7 +75,7 @@ const uk = {
   more_sum: 'Ще 19 проєктів',
 
   edge_label: 'Підхід',
-  edge_title: 'Спершу продукт.<br><span class="accent">Потім розробка.</span>',
+  edge_title: 'Як я будую <span class="accent">продукти</span>',
   edge1_h: 'Спершу продуктове мислення',
   edge1_p: 'Фінансова освіта і B2B pre-sales: читаю бриф як користувачів, виручку, витрати й ризик — і лише потім обираю інструмент.',
   edge2_h: 'Повний цикл під моєю відповідальністю',
@@ -95,7 +89,7 @@ const uk = {
   proc5_h: 'Вимірювання', proc5_p: 'Тест до релізу, ітерації після.',
 
   exp_label: 'Кар\'єра', exp_title: 'Досвід', xp_now: 'зараз',
-  tlai_role: 'Independent AI Automation &amp; Product Engineer',
+  tlai_role: 'Independent Product Engineer · AI &amp; Automation',
   tlai_desc: 'Продуктова розробка для бізнес-клієнтів — AI-агенти, пайплайни автоматизації, перебудова продуктів — плюс 18 мобільних застосунків, які дослідила, зібрала й випустила сама.',
   x1_c1: '15–20 хв → 10–15 с на заявку', x1_c2: 'Voice-to-task агент для PM', x1_c3: 'Перші платні користувачі за тижні', x1_c4: '18 застосунків соло',
   tl0_role: 'R&amp;D / Product Engineer',
@@ -139,21 +133,39 @@ const uk = {
   contact_label: 'Зв\'яжіться',
   contact_title: 'Потрібен product engineer,<br><span class="accent">який доводить до релізу?</span>',
   contact_desc: 'Шукаєте людину на роль product engineer, AI agent або automation engineer? Я в Кракові, працюю remote по ЄС і США, відкрита до релокації.',
-  footer_line: '&copy; 2026 Anastasia Lisovyk — AI Automation &amp; Product Engineer',
-};
+  footer_line: '&copy; 2026 Anastasia Lisovyk — Product Engineer, AI &amp; Automation',
 
-/* sample runs for the hero workflow card (illustrative, not live data) */
-const RUNS = {
-  en: [
-    { msg: '“Add a task: update the onboarding flow by Friday”', intent: 'intent: new task',      dest: 'Jira',            out: 'jira' },
-    { msg: '“Sync with the design team tomorrow at 10”',         intent: 'intent: meeting',       dest: 'Google Calendar', out: 'calendar' },
-    { msg: '“Mark the pricing page as done”',                    intent: 'intent: status update', dest: 'Notion',          out: 'notion' },
-  ],
-  uk: [
-    { msg: '«Додай задачу: оновити онбординг-флоу до п\'ятниці»', intent: 'намір: нова задача',   dest: 'Jira',            out: 'jira' },
-    { msg: '«Синк із дизайн-командою завтра о 10»',               intent: 'намір: зустріч',       dest: 'Google Calendar', out: 'calendar' },
-    { msg: '«Познач сторінку цін як готову»',                     intent: 'намір: зміна статусу', dest: 'Notion',          out: 'notion' },
-  ],
+  hero_note: 'Живу в Кракові. Відкрита до продуктових ролей, remote по ЄС і США.',
+  tr1: 'Ідея', tr2: 'Валідація', tr3: 'Розробка', tr4: 'Запуск',
+  ship_title: 'Випущено',
+  sh1_t: 'Генератор cover letter', sh1_k: 'AI-агент', sh1_r: '15–20 хв → 10–15 с',
+  sh2_t: 'PM-асистент у Telegram', sh2_k: 'Голосовий агент', sh2_r: 'голос → Jira, Notion, Calendar',
+  sh3_t: 'B2B-каталог, zbs.lviv.ua', sh3_k: 'Веб-продукт', sh3_r: '~30KB, веде сам клієнт',
+  sh4_t: '18 мобільних застосунків', sh4_k: 'Соло', sh4_r: 'ресерч → App Store',
+
+  ba_before: 'Було', ba_after: 'Стало',
+  ba_b1: 'Кошик і акаунти, якими ніхто не користувався',
+  ba_b2: 'Перевантажена навігація',
+  ba_b3: 'Жодних фільтрів товарів',
+  ba_b4: 'Кожне оновлення — через розробника',
+  ba_a1: 'Форма заявки, що йде менеджеру',
+  ba_a2: 'Чотири розділи',
+  ba_a3: 'Фільтри за DN і типом з\'єднання',
+  ba_a4: 'Адмін-панель, яку клієнт веде сам',
+
+  faq_label: 'Коротко', faq_title: 'Швидкі відповіді',
+  faq1_q: 'Хто така Анастасія Лісовик?',
+  faq1_a: 'Анастасія Лісовик — product engineer із Кракова, Польща. Веде цифрові продукти від discovery до релізу та будує AI-агентів і workflow-автоматизацію на Claude API, OpenAI API, LangChain, n8n і Make.',
+  faq2_q: 'На які ролі вона підходить?',
+  faq2_a: 'Product Engineer, AI Product Engineer, AI Automation Engineer та AI Agent Developer, зокрема founding або early-engineer у продуктових стартапах. Пріоритет — remote; hybrid і релокація можливі.',
+  faq3_q: 'Що вона випустила?',
+  faq3_a: '40+ клієнтських проєктів для команд із 10+ країн у фінтеху, edtech, HR tech, health і маркетплейсах; 18 мобільних застосунків, які дослідила, зібрала й випустила сама; AI-агентів, один з яких скоротив 15–20-хвилинну задачу до 10–15 секунд.',
+  faq4_q: 'Який у неї стек?',
+  faq4_a: 'AI: Claude API, OpenAI API, LangChain. Автоматизація: n8n, Make. Код: JavaScript/TypeScript, React Native, SQL, Supabase, Docker. No-code: Bubble, WeWeb, Webflow, Xano.',
+  faq5_q: 'Де вона живе і як працює?',
+  faq5_a: 'Краків, Польща. Працює remote з командами в ЄС і США, за B2B-контрактом або у штаті; говорить українською, польською та англійською.',
+  faq6_q: 'Як зв\'язатися?',
+  faq6_a: 'Напишіть на a.lisovyk.v@gmail.com або в LinkedIn: linkedin.com/in/anastasia-lisovyk.',
 };
 
 /* ════════════════════════════════════════════
@@ -202,48 +214,7 @@ function applyLang(lang) {
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  showRun(runIndex, true);
 }
-
-/* ════════════════════════════════════════════
-   HERO WORKFLOW CARD — cycles sample runs
-════════════════════════════════════════════ */
-const runCard  = document.getElementById('run-card');
-const logBox   = runCard ? runCard.querySelector('.run-log') : null;
-const logMsg   = document.getElementById('log-msg');
-const logIntent = document.getElementById('log-intent');
-const logDest  = document.getElementById('log-dest');
-const outNodes = runCard ? [...runCard.querySelectorAll('.node-out')] : [];
-let runIndex = 0;
-
-function showRun(i, instant) {
-  if (!runCard) return;
-  const runs = RUNS[currentLang] || RUNS.en;
-  const r = runs[i % runs.length];
-  const paint = () => {
-    logMsg.textContent = r.msg;
-    logIntent.textContent = r.intent;
-    logDest.textContent = r.dest;
-    outNodes.forEach(n => n.classList.toggle('is-active', n.dataset.out === r.out));
-    logBox.classList.remove('is-swapping');
-  };
-  if (instant) { paint(); return; }
-  logBox.classList.add('is-swapping');
-  setTimeout(paint, 360);
-}
-
-(function initRunCycle() {
-  if (!runCard) return;
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let onScreen = true;
-  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { threshold: 0.2 }).observe(runCard);
-  if (calm) return;
-  setInterval(() => {
-    if (!onScreen || document.hidden) return;
-    runIndex = (runIndex + 1) % RUNS.en.length;
-    showRun(runIndex, false);
-  }, 3800);
-})();
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => applyLang(btn.dataset.lang));
