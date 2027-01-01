@@ -10,12 +10,12 @@ document.documentElement.classList.remove('no-js');
 ════════════════════════════════════════════ */
 const META = {
   en: {
-    title: 'Anastasia Lisovyk — Product Engineer, AI & Automation (Kraków · Remote EU)',
-    desc: 'Anastasia Lisovyk is a product engineer in Kraków, Poland. She takes products from idea to release and builds AI agents and automation with Claude API, OpenAI API, LangChain and n8n. 40+ projects, open to remote EU/US roles.',
+    title: 'Anastasia Lisovyk — Product Engineer, AI & Automation (Ukraine · Remote)',
+    desc: 'Anastasia Lisovyk is a product engineer based in Ukraine, working remotely. She takes products from idea to release and builds AI agents and automation with Claude API, OpenAI API, LangChain and n8n. 40+ projects, open to remote EU/US roles.',
   },
   uk: {
-    title: 'Анастасія Лісовик — Product Engineer, AI & Automation (Краків · Remote EU)',
-    desc: 'Анастасія Лісовик — product engineer у Кракові. Веде продукти від ідеї до релізу, будує AI-агентів і автоматизацію на Claude API, OpenAI API, LangChain та n8n. 40+ проєктів, відкрита до remote EU/US.',
+    title: 'Анастасія Лісовик — Product Engineer, AI & Automation (Україна · Remote)',
+    desc: 'Анастасія Лісовик — product engineer з України, працює віддалено. Веде продукти від ідеї до релізу, будує AI-агентів і автоматизацію на Claude API, OpenAI API, LangChain та n8n. 40+ проєктів, відкрита до remote EU/US.',
   },
 };
 
@@ -113,7 +113,7 @@ const uk = {
   bio_title: 'Продукти з<br><span class="accent">бізнес-мисленням.</span>',
   bio_p1: 'Я починала з фінансів і B2B-продажів, тому спершу думаю про те, з чого бізнес заробляє, а вже потім про інструменти. У 2021-му прийшов no-code, далі — R&amp;D у venture studio: вирішувати, чи ідея реалізовна, ще до того, як за неї хтось заплатить.',
   bio_p2: 'Сьогодні я працюю як product engineer — discovery, розробка, реліз — з AI-агентами й автоматизацією в основі, а навколо них JavaScript/TypeScript, SQL і DevOps.',
-  fact1_l: 'Локація', fact1_v: 'Краків, Польща',
+  fact1_l: 'Локація', fact1_v: 'Україна',
   fact2_l: 'Формат', fact2_v: 'Remote EU / US · відкрита до релокації',
   fact3_l: 'Мови', fact3_v: 'Українська · польська · англійська',
   certs_label: 'Сертифікації',
@@ -132,10 +132,10 @@ const uk = {
 
   contact_label: 'Зв\'яжіться',
   contact_title: 'Потрібен product engineer,<br><span class="accent">який доводить до релізу?</span>',
-  contact_desc: 'Шукаєте людину на роль product engineer, AI agent або automation engineer? Я в Кракові, працюю remote по ЄС і США, відкрита до релокації.',
+  contact_desc: 'Шукаєте людину на роль product engineer, AI agent або automation engineer? Я в Україні, працюю remote по ЄС і США, відкрита до релокації.',
   footer_line: '&copy; 2026 Anastasia Lisovyk — Product Engineer, AI &amp; Automation',
 
-  hero_note: 'Живу в Кракові. Відкрита до продуктових ролей, remote по ЄС і США.',
+  hero_note: 'Живу в Україні. Відкрита до продуктових ролей, remote по ЄС і США.',
   tr1: 'Ідея', tr2: 'Валідація', tr3: 'Розробка', tr4: 'Запуск',
   ship_title: 'Випущено',
   sh1_t: '18 мобільних застосунків', sh1_k: 'Соло, від ідеї до релізу', sh1_r: 'App Store · Google Play',
@@ -157,9 +157,9 @@ const uk = {
 
   faq_label: 'Коротко', faq_title: 'Швидкі відповіді',
   faq1_q: 'Хто така Анастасія Лісовик?',
-  faq1_a: 'Анастасія Лісовик — product engineer із Кракова, Польща. Веде цифрові продукти від discovery до релізу та будує AI-агентів і workflow-автоматизацію на Claude API, OpenAI API, LangChain, n8n і Make.',
+  faq1_a: 'Анастасія Лісовик — product engineer з України, працює віддалено. Веде цифрові продукти від discovery до релізу та будує AI-агентів і workflow-автоматизацію на Claude API, OpenAI API, LangChain, n8n і Make.',
   faq2_q: 'На які ролі вона підходить?',
-  faq2_a: 'Product Engineer, AI Product Engineer, AI Automation Engineer та AI Agent Developer, зокрема founding або early-engineer у продуктових стартапах. Пріоритет — remote; hybrid і релокація можливі.',
+  faq2_a: 'Product Engineer, AI Product Engineer, AI Automation Engineer та AI Agent Developer, зокрема founding або early-engineer у продуктових стартапах. Працює віддалено, відкрита до релокації.',
   faq3_q: 'Що вона випустила?',
   faq3_a: '40+ клієнтських проєктів для команд із 10+ країн у фінтеху, edtech, HR tech, health і маркетплейсах; 18 мобільних застосунків, які дослідила, зібрала й випустила сама в App Store і Google Play; AI-агентів, один з яких скоротив 15–20-хвилинну задачу до 10–15 секунд.',
   faq4_q: 'Який у неї стек?',
@@ -167,7 +167,7 @@ const uk = {
   faq7_q: 'Якими AI-інструментами вона користується?',
   faq7_a: 'Claude Code, Cursor, Codex і Gemini — у розробці; Claude API та OpenAI API — всередині самих продуктів. Нещодавній лендинг для польського підрядника частково зібрано з Claude Code.',
   faq5_q: 'Де вона живе і як працює?',
-  faq5_a: 'Краків, Польща. Працює remote з командами в ЄС і США, за B2B-контрактом або у штаті; говорить українською, польською та англійською.',
+  faq5_a: 'Україна. Працює remote з командами в ЄС і США, за B2B-контрактом або у штаті; говорить українською, польською та англійською.',
   faq6_q: 'Як зв\'язатися?',
   faq6_a: 'Напишіть на a.lisovyk.v@gmail.com або в LinkedIn: linkedin.com/in/anastasia-lisovyk.',
 };
@@ -291,7 +291,8 @@ onScroll();
   const ctx = canvas.getContext('2d');
 
   /* ── HOME BASE (arcs origin) ──────────────────── */
-  const HOME = { lat: 50.06, lng: 19.94 };   // Kraków
+  const HOME = { lat: 49, lng: 31 };   // Ukraine
+  const isHome = pt => +pt.lat === HOME.lat && +pt.lng === HOME.lng;   // no arc from home to itself
 
   /* ── STATE ────────────────────────────────────── */
   let W, H, R, cx, cy;
@@ -372,6 +373,7 @@ onScroll();
   function drawArcs(points) {
     const va = toXYZ(HOME.lat, HOME.lng);
     for (const pt of points) {
+      if (isHome(pt)) continue;
       const vb = toXYZ(pt.lat, pt.lng);
       ctx.beginPath(); let mv = false;
       for (let k = 0; k <= 30; k++) {
@@ -389,6 +391,7 @@ onScroll();
   /* light packets travelling along the arcs */
   function spawnPacket(points) {
     const pt = points[Math.floor(Math.random()*points.length)];
+    if (isHome(pt)) return;
     packets.push({ to: pt, t: 0, spd: 0.006 + Math.random()*0.005 });
   }
   function drawPackets() {
