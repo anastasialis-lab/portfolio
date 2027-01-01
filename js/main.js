@@ -114,7 +114,7 @@ const uk = {
   bio_p1: 'Я починала з фінансів і B2B-продажів, тому спершу думаю про те, з чого бізнес заробляє, а вже потім про інструменти. У 2021-му прийшов no-code, далі — R&amp;D у venture studio: вирішувати, чи ідея реалізовна, ще до того, як за неї хтось заплатить.',
   bio_p2: 'Сьогодні я працюю як product engineer — discovery, розробка, реліз — з AI-агентами й автоматизацією в основі, а навколо них JavaScript/TypeScript, SQL і DevOps.',
   fact1_l: 'Локація', fact1_v: 'Україна',
-  fact2_l: 'Формат', fact2_v: 'Remote EU / US · відкрита до релокації',
+  fact2_l: 'Формат', fact2_v: 'Remote EU / US',
   fact3_l: 'Мови', fact3_v: 'Українська · польська · англійська',
   certs_label: 'Сертифікації',
 
@@ -132,7 +132,7 @@ const uk = {
 
   contact_label: 'Зв\'яжіться',
   contact_title: 'Потрібен product engineer,<br><span class="accent">який доводить до релізу?</span>',
-  contact_desc: 'Шукаєте людину на роль product engineer, AI agent або automation engineer? Я в Україні, працюю remote по ЄС і США, відкрита до релокації.',
+  contact_desc: 'Шукаєте людину на роль product engineer, AI agent або automation engineer? Я в Україні, працюю remote по ЄС і США.',
   footer_line: '&copy; 2026 Anastasia Lisovyk — Product Engineer, AI &amp; Automation',
 
   hero_note: 'Живу в Україні. Відкрита до продуктових ролей, remote по ЄС і США.',
@@ -159,7 +159,7 @@ const uk = {
   faq1_q: 'Хто така Анастасія Лісовик?',
   faq1_a: 'Анастасія Лісовик — product engineer з України, працює віддалено. Веде цифрові продукти від discovery до релізу та будує AI-агентів і workflow-автоматизацію на Claude API, OpenAI API, LangChain, n8n і Make.',
   faq2_q: 'На які ролі вона підходить?',
-  faq2_a: 'Product Engineer, AI Product Engineer, AI Automation Engineer та AI Agent Developer, зокрема founding або early-engineer у продуктових стартапах. Працює віддалено, відкрита до релокації.',
+  faq2_a: 'Product Engineer, AI Product Engineer, AI Automation Engineer та AI Agent Developer, зокрема founding або early-engineer у продуктових стартапах. Працює віддалено.',
   faq3_q: 'Що вона випустила?',
   faq3_a: '40+ клієнтських проєктів для команд із 10+ країн у фінтеху, edtech, HR tech, health і маркетплейсах; 18 мобільних застосунків, які дослідила, зібрала й випустила сама в App Store і Google Play; AI-агентів, один з яких скоротив 15–20-хвилинну задачу до 10–15 секунд.',
   faq4_q: 'Який у неї стек?',
